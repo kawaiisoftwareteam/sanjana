@@ -10,15 +10,17 @@ const pub = path.resolve(import.meta.dirname, "../public");
 // Hero slides: several widths so the browser picks the right one via srcSet.
 const heroWidths = [768, 1280, 1920];
 const heroImages = {
-  construction:
-    "hero/civil-engineer-construction-worker-architects-wearing-hardhats-safety-vests-are-working-together-construction-site-building-home-cooperation-teamwork-concept.jpg",
-  strawberry: "hero/female-is-picking-strawberries-greenhouse.jpg",
-  nurse: "hero/nurse-old-woman-looking-window.jpg",
+  construction: "hero/Japanese Construction Team Reviewing Blueprints.png",
+  strawberry: "hero/Japanese Woman Picking Greenhouse Strawberries.png",
+  nurse: "hero/shutterstock_1443317303.jpg",
 };
 
 // Other large images: one WebP next to the original, capped at maxWidth.
 const singleImages = [
-  { src: "figma/1afeb.png", maxWidth: 1024 },
+  {
+    src: "close-up-two-business-woman-looking-with-paper-document-together-while-walking-office-business-people-concept.jpg",
+    maxWidth: 1024,
+  },
   { src: "figma/21a21.png", maxWidth: 1200 },
   { src: "figma/f710d.png", maxWidth: 640 },
   { src: "figma/global-workforce-hero.jpg", maxWidth: 1376 },
