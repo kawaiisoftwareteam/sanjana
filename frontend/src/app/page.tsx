@@ -902,7 +902,7 @@ export default function Home() {
             <div className="lg:col-span-6">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[16/11]">
                 <img
-                  src="/images/bangladesh-japan.jpg"
+                  src="/images/talent-bridge.webp"
                   alt="Bangladesh Japan Talent Bridge"
                   className="size-full object-cover"
                 />
