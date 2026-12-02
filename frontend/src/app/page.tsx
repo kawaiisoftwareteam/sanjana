@@ -6,7 +6,8 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
 const assetPathPrefix = "/figma";
-const imgRectangle58 = `${assetPathPrefix}/1afeb.webp`;
+const imgRectangle58 =
+  "/close-up-two-business-woman-looking-with-paper-document-together-while-walking-office-business-people-concept.webp";
 const imgEllipse1534 = `${assetPathPrefix}/9c025.png`;
 const imgEllipse1535 = `${assetPathPrefix}/13a89.png`;
 const imgCalendarIcon = `${assetPathPrefix}/4cd7d.png`;
@@ -620,7 +621,7 @@ export default function Home() {
               <div className="relative rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0px_0px_12px_rgba(0,0,0,0.25)] aspect-[817/696] w-full">
                 <img
                   alt="Sanjana International Team & Operations"
-                  className="size-full object-cover object-bottom"
+                  className="size-full object-cover object-center"
                   src={imgRectangle58}
                 />
               </div>
