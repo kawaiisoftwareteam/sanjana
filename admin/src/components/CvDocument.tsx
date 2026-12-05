@@ -78,6 +78,7 @@ export default function CvViewer({
   const [editing, setEditing] = useState(searchParams.get("edit") === "1");
   const [saving, setSaving] = useState(false);
   const [saveMsg, setSaveMsg] = useState("");
+  const [photoError, setPhotoError] = useState("");
 
   const switchToJapanese = async () => {
     setLang("jp");
@@ -108,10 +109,29 @@ export default function CvViewer({
   const activeData = lang === "jp" && jpData ? jpData : data;
 
   const updateField = (key: string, val: string) => {
+    if (key === "photo") {
+      setData((prev) => ({ ...prev, photo: val }));
+      setJpData((prev) => (prev ? { ...prev, photo: val } : prev));
+      return;
+    }
     if (lang === "jp" && jpData) {
       setJpData({ ...jpData, [key]: val });
     } else {
       setData({ ...data, [key]: val });
+    }
+  };
+
+  const onPhoto = async (file: File | undefined) => {
+    setPhotoError("");
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setPhotoError("Please choose an image file (JPEG / PNG / WebP).");
+      return;
+    }
+    try {
+      updateField("photo", await toPassportJpeg(file));
+    } catch {
+      setPhotoError("Could not read this image. Please try another photo.");
     }
   };
 
@@ -243,7 +263,10 @@ export default function CvViewer({
           ) : (
             <button
               type="button"
-              onClick={() => setEditing(true)}
+              onClick={() => {
+                const msg = lang === "jp" ? "この履歴書を編集しますか？" : "Are you sure you want to edit this CV?";
+                if (window.confirm(msg)) setEditing(true);
+              }}
               className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
             >
               <EditIcon /> Edit
@@ -269,6 +292,46 @@ export default function CvViewer({
 
       {editing ? (
         <div className="rounded-xl bg-white p-6 shadow-sm space-y-6">
+          <div className="space-y-2 border-b pb-5">
+            <h3 className="text-base font-semibold text-gray-900">
+              {lang === "jp" ? "証明写真" : "Photo (証明写真)"}
+            </h3>
+            <div className="flex flex-wrap items-center gap-4">
+              {activeData.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={activeData.photo}
+                  alt="Candidate"
+                  className="h-[96px] w-[72px] rounded-md border border-gray-300 object-cover"
+                />
+              ) : (
+                <div className="flex h-[96px] w-[72px] items-center justify-center rounded-md border border-dashed border-gray-300 bg-gray-50 text-xs text-gray-400">
+                  3 × 4
+                </div>
+              )}
+              <div className="flex flex-col gap-1.5">
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => onPhoto(e.target.files?.[0])}
+                  className="text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-gray-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-gray-700 hover:file:bg-gray-200 cursor-pointer"
+                />
+                <div className="flex items-center gap-3 text-xs text-gray-500">
+                  <span>Auto-cropped to 3:4 and compressed ≤ 50 KB.</span>
+                  {activeData.photo && (
+                    <button
+                      type="button"
+                      onClick={() => updateField("photo", "")}
+                      className="font-semibold text-red-600 hover:underline cursor-pointer"
+                    >
+                      Remove Photo
+                    </button>
+                  )}
+                </div>
+                {photoError && <span className="text-xs text-red-600">{photoError}</span>}
+              </div>
+            </div>
+          </div>
           {cvSections.map((sec) => (
             <div key={sec.id} className="space-y-3 border-b pb-5 last:border-b-0">
               <h3 className="text-base font-semibold text-gray-900">
@@ -486,4 +549,42 @@ function PhotoCell({ photo, rowSpan }: { photo?: string; rowSpan: number }) {
       )}
     </td>
   );
+}
+
+async function toPassportJpeg(file: File): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = reject;
+      i.src = url;
+    });
+    const targetRatio = 3 / 4;
+    let sw = img.naturalWidth;
+    let sh = img.naturalHeight;
+    if (sw / sh > targetRatio) sw = sh * targetRatio;
+    else sh = sw / targetRatio;
+    const sx = (img.naturalWidth - sw) / 2;
+    const sy = (img.naturalHeight - sh) / 2;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 300;
+    canvas.height = 400;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("no canvas");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+
+    const LIMIT = 50 * 1024;
+    let out = "";
+    for (let q = 0.9; q >= 0.4; q -= 0.1) {
+      out = canvas.toDataURL("image/jpeg", q);
+      if ((out.length - "data:image/jpeg;base64,".length) * 0.75 <= LIMIT) break;
+    }
+    return out;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }

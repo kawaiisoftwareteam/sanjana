@@ -51,7 +51,7 @@ const heroSlides = [
   },
   {
     image: "strawberry",
-    title: "Build Your Future in Tokyo",
+    title: "Build Your Future in Japan",
     fontClass: "font-['Poppins',sans-serif] font-bold tracking-tight",
     fontSize: "text-[clamp(2rem,6vw,6.75rem)]",
     subtitle:

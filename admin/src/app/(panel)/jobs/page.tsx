@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConfirmDeleteButton, ConfirmEditLink } from "@/components/ConfirmActions";
 import { listJobs } from "@/lib/jobs";
 import { deleteJobAction } from "./actions";
 
@@ -31,9 +32,22 @@ export default async function JobsPage() {
                 <td className="px-4 py-3">{j.demand}</td>
                 <td className="px-4 py-3">{j.posted}</td>
                 <td className="flex gap-3 px-4 py-3">
-                  <Link href={`/jobs/${j.id}`} className="text-blue-600">Edit</Link>
+                  <ConfirmEditLink
+                    href={`/jobs/${j.id}`}
+                    messageEn="Are you sure you want to edit this job?"
+                    messageJp="この求人を編集しますか？"
+                    className="text-blue-600 hover:underline"
+                  >
+                    Edit
+                  </ConfirmEditLink>
                   <form action={deleteJobAction.bind(null, j.id)}>
-                    <button className="text-red-600">Delete</button>
+                    <ConfirmDeleteButton
+                      messageEn="Are you sure you want to delete this job?"
+                      messageJp="この求人を削除してもよろしいですか？"
+                      className="text-red-600 hover:underline cursor-pointer"
+                    >
+                      Delete
+                    </ConfirmDeleteButton>
                   </form>
                 </td>
               </tr>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
+import { ConfirmDeleteButton, ConfirmEditLink } from "@/components/ConfirmActions";
 import { listCVs, removeCV } from "@/lib/cvs";
 import { T } from "@/lib/i18n";
 
@@ -74,17 +75,18 @@ export default async function CvsPage() {
                           <circle cx="12" cy="12" r="3" />
                         </svg>
                       </Link>
-                      <Link
+                      <ConfirmEditLink
                         href={`/cvs/${cv.id}?edit=1`}
                         title="Edit CV"
-                        aria-label="Edit CV"
+                        messageEn="Are you sure you want to edit this CV?"
+                        messageJp="この履歴書を編集しますか？"
                         className="inline-flex items-center justify-center rounded-lg border border-gray-200 p-2 text-gray-700 hover:bg-gray-100 hover:text-amber-600"
                       >
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M12 20h9" />
                           <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                         </svg>
-                      </Link>
+                      </ConfirmEditLink>
                       <Link
                         href={`/cvs/${cv.id}?download=1`}
                         title="Download PDF"
@@ -99,10 +101,10 @@ export default async function CvsPage() {
                       </Link>
                       <form action={deleteCvAction} className="inline">
                         <input type="hidden" name="id" value={cv.id} />
-                        <button
-                          type="submit"
+                        <ConfirmDeleteButton
                           title="Delete CV"
-                          aria-label="Delete CV"
+                          messageEn="Are you sure you want to delete this CV? This cannot be undone."
+                          messageJp="この履歴書を削除してもよろしいですか？元に戻せません。"
                           className="inline-flex items-center justify-center rounded-lg border border-gray-200 p-2 text-gray-500 hover:bg-red-50 hover:text-red-600 cursor-pointer"
                         >
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -110,7 +112,7 @@ export default async function CvsPage() {
                             <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
                             <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
                           </svg>
-                        </button>
+                        </ConfirmDeleteButton>
                       </form>
                     </div>
                   </td>
