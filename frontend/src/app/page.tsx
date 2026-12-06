@@ -69,6 +69,15 @@ const heroSlides = [
       "Connecting ambitious professionals with premier Japanese employers and rewarding lifelong opportunities.",
     position: "object-[50%_15%]",
   },
+  {
+    image: "meeting",
+    sector: "Global Workforce",
+    title: "Building global success starts with the",
+    highlight: "right people.",
+    subtitle:
+      "Choose the right workforce through Sanjana International—where talent meets opportunity.",
+    position: "object-[50%_30%]",
+  },
 ];
 
 const selectionSteps = [

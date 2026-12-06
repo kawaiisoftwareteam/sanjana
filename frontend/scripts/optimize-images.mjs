@@ -13,6 +13,7 @@ const heroImages = {
   construction: "hero/Japanese Construction Team Reviewing Blueprints.png",
   strawberry: "hero/Japanese Woman Picking Greenhouse Strawberries.png",
   nurse: "hero/shutterstock_1443317303.jpg",
+  meeting: "hero/Collaborative Meeting in a Modern Office.png",
 };
 
 // Other large images: one WebP next to the original, capped at maxWidth.
