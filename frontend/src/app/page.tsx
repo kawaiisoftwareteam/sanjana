@@ -39,33 +39,35 @@ const imgCheck2 = `${assetPathPrefix}/d8c87.svg`;
 const heroSrcSet = (name: string) =>
   [768, 1280, 1920].map((w) => `/hero/optimized/${name}-${w}.webp ${w}w`).join(", ");
 
+const HERO_INTERVAL = 6500;
+
 const heroSlides = [
   {
     image: "construction",
-    title: "Work in Japan.",
-    fontClass: "font-['Playfair',Georgia,serif] font-medium tracking-tight",
-    fontSize: "text-[clamp(2.5rem,7.5vw,8.5rem)]",
+    sector: "Construction",
+    title: "Work in",
+    highlight: "Japan.",
     subtitle:
       "Your trusted recruitment partner for skilled professionals, technical specialists, and workforce solutions across international markets.",
-    accent: "text-white",
+    position: "object-[50%_20%]",
   },
   {
     image: "strawberry",
-    title: "Build Your Future in Japan",
-    fontClass: "font-['Poppins',sans-serif] font-bold tracking-tight",
-    fontSize: "text-[clamp(2rem,6vw,6.75rem)]",
+    sector: "Agriculture",
+    title: "Build Your Future in",
+    highlight: "Japan.",
     subtitle:
       "Government-approved language & technical training programs tailored for high-demand careers in Japan.",
-    accent: "text-white",
+    position: "object-[60%_30%]",
   },
   {
     image: "nurse",
-    title: "YOUR GATEWAY TO EXCELLENCE",
-    fontClass: "font-['Cinzel',serif] font-bold tracking-wider",
-    fontSize: "text-[clamp(1.75rem,4.75vw,5.5rem)]",
+    sector: "Nursing Care",
+    title: "Your Gateway to",
+    highlight: "Excellence.",
     subtitle:
       "Connecting ambitious professionals with premier Japanese employers and rewarding lifelong opportunities.",
-    accent: "text-white",
+    position: "object-[50%_15%]",
   },
 ];
 
@@ -426,12 +428,13 @@ export default function Home() {
   const [openWhyIndex, setOpenWhyIndex] = useState<number | null>(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  // Restarts on every slide change, so a manual pick gets a full interval.
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+    }, HERO_INTERVAL);
+    return () => clearTimeout(timer);
+  }, [currentSlide]);
 
   return (
     <div className="w-full min-h-screen bg-[#f8f9fa] flex flex-col font-['Inter',sans-serif]">
@@ -442,124 +445,85 @@ export default function Home() {
         {/* Hero Section */}
         <section
           id="home"
-          className="relative w-full min-h-[540px] sm:min-h-[640px] lg:min-h-[760px] xl:min-h-[860px] overflow-hidden flex flex-col justify-between"
+          className="relative isolate w-full min-h-[720px] sm:min-h-[720px] lg:min-h-[760px] xl:min-h-[840px] overflow-hidden bg-[#0c2230] text-white flex flex-col justify-end"
         >
-          {/* Background Carousel */}
-          <div className="absolute inset-0 overflow-hidden">
-            <div
-              className="flex h-full transition-transform duration-1000 ease-in-out"
-              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-            >
-              {heroSlides.map((slide, idx) => (
-                <div key={idx} className="relative w-full h-full shrink-0">
-                  <img
-                    alt={slide.title}
-                    className="size-full object-cover"
-                    src={`/hero/optimized/${slide.image}-1280.webp`}
-                    srcSet={heroSrcSet(slide.image)}
-                    sizes="100vw"
-                    decoding="async"
-                    fetchPriority={idx === 0 ? "high" : "low"}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/65" />
-                </div>
-              ))}
-            </div>
+          {/* Full-bleed background images (crossfade + slow zoom) */}
+          <div className="absolute inset-0 -z-10">
+            {heroSlides.map((slide, idx) => {
+              const isActive = idx === currentSlide;
+              return (
+                <img
+                  key={slide.image}
+                  alt={`${slide.sector} workers in Japan`}
+                  className={`absolute inset-0 size-full object-cover ${slide.position} transition-[opacity,transform] ease-out motion-reduce:transition-none ${
+                    isActive
+                      ? "opacity-100 scale-100 duration-[1200ms,7000ms]"
+                      : "opacity-0 scale-105 duration-[1200ms,1200ms]"
+                  }`}
+                  src={`/hero/optimized/${slide.image}-1280.webp`}
+                  srcSet={heroSrcSet(slide.image)}
+                  sizes="100vw"
+                  decoding="async"
+                  fetchPriority={idx === 0 ? "high" : "low"}
+                />
+              );
+            })}
+            {/* Shade only the bottom-left where the text sits; faces in the upper area stay clear */}
+            <div className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-[#06131c]/90 via-[#06131c]/45 to-transparent" />
+            <div className="absolute inset-y-0 left-0 w-full lg:w-[65%] bg-gradient-to-r from-[#06131c]/55 to-transparent" />
           </div>
 
-          {/* Dynamic Slide Titles */}
-          <div className="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-16 pt-14 sm:pt-20 lg:pt-24 flex-1 flex flex-col items-center">
-            <div className="relative w-full min-h-[120px] sm:min-h-[160px] lg:min-h-[200px] flex items-center justify-center">
-              {heroSlides.map((slide, idx) => {
-                const isActive = idx === currentSlide;
-                return (
-                  <h1
-                    key={idx}
-                    className={`absolute inset-x-0 text-center leading-[1.05] px-2 ${slide.fontClass} ${slide.fontSize} ${slide.accent} drop-shadow-[0_4px_20px_rgba(0,0,0,0.7)] transition-all duration-700 ease-out ${
-                      isActive
-                        ? "opacity-100 translate-y-0 scale-100"
-                        : "opacity-0 -translate-y-6 scale-95 pointer-events-none"
-                    }`}
-                  >
-                    {slide.title}
-                  </h1>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Bottom Hero Content: Subtitle + Glass Card + Slide Dots */}
-          <div className="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-16 pb-16 sm:pb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            {/* Dynamic Slide Subtitles */}
-            <div className="relative max-w-[620px] min-h-[76px] sm:min-h-[84px]">
-              {heroSlides.map((slide, idx) => {
-                const isActive = idx === currentSlide;
-                return (
-                  <p
-                    key={idx}
-                    className={`font-['Inter',sans-serif] font-medium leading-[1.45] text-white text-base sm:text-xl lg:text-[22px] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] transition-all duration-700 ease-out ${
-                      isActive
-                        ? "relative opacity-100 translate-y-0"
-                        : "absolute inset-0 opacity-0 translate-y-4 pointer-events-none"
-                    }`}
-                  >
-                    {slide.subtitle}
-                  </p>
-                );
-              })}
-            </div>
-
-            {/* Glass Card */}
-            <div className="backdrop-blur-[12px] bg-white/25 border border-white/60 rounded-[16px] shadow-2xl flex flex-col gap-3.5 items-start p-5 sm:p-6 max-w-full sm:w-[330px] shrink-0">
-              <div className="flex flex-col gap-2 w-full">
-                <p className="font-['Magistic_Sans',sans-serif] leading-[1.15] text-[24px] sm:text-[28px] text-white">
-                  Your Skills. Your Future.
-                </p>
-                <p
-                  className="font-['Inter',sans-serif] text-[14px] sm:text-[15px] text-white/95"
-                  style={{ fontFeatureSettings: '"dlig" 1' }}
-                >
-                  RECRUITING LICENCE (RL-711)
-                </p>
-                <div className="bg-white/80 h-px w-full mt-1" />
+          <div className="max-w-[1520px] w-full mx-auto px-4 sm:px-6 lg:px-12 pb-20 sm:pb-24 lg:pb-28">
+            {/* Copy */}
+            <div className="max-w-[680px]">
+              {/* All slides share one grid cell so the layout never jumps */}
+              <div className="grid">
+                {heroSlides.map((slide, idx) => {
+                  const isActive = idx === currentSlide;
+                  const Heading = idx === 0 ? "h1" : "p";
+                  return (
+                    <div
+                      key={slide.image}
+                      aria-hidden={!isActive}
+                      className={`[grid-area:1/1] self-end transition-all duration-700 ease-out motion-reduce:transition-none ${
+                        isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5 pointer-events-none"
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/20 px-3.5 py-1.5 text-[12px] sm:text-[13px] font-medium tracking-wide text-white backdrop-blur-md">
+                        <span className="size-2 rounded-full bg-[#ff4d55]" />
+                        Recruiting Licence RL-711 · Govt. Approved
+                      </span>
+                      <Heading className="mt-5 font-semibold tracking-tight leading-[1.05] text-[clamp(2.25rem,4.6vw,4.5rem)] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
+                        {slide.title} <span className="text-[#ff4d55]">{slide.highlight}</span>
+                      </Heading>
+                      <p className="mt-4 max-w-[560px] text-white/90 text-base sm:text-lg leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
+                        {slide.subtitle}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
-              <a
-                href="#ssw-registration"
-                className="inline-flex gap-2 items-center font-['Inter',sans-serif] font-medium text-[#ffdfe0] hover:text-white bg-[#d71920]/90 hover:bg-[#c1262e] px-3.5 py-2 rounded-lg text-[15px] sm:text-[16px] transition-colors"
-              >
-                <span className="text-white">Explore Job Opportunities</span>
-                <svg
-                  className="size-4 text-white shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
 
-          {/* Interactive Slide Dots */}
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-3 z-20">
-            {heroSlides.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setCurrentSlide(idx)}
-                className={`h-[10px] rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === currentSlide
-                    ? "w-[36px] bg-[#c1262e] shadow-lg shadow-red-500/50"
-                    : "w-[12px] bg-white/60 hover:bg-white"
-                }`}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            ))}
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a
+                  href="#ssw-registration"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#c1262e] hover:bg-[#d71920] px-5 sm:px-6 py-3 sm:py-3.5 text-[14px] sm:text-[15px] font-semibold text-white shadow-lg shadow-black/30 transition-colors"
+                >
+                  Explore Job Opportunities
+                  <svg className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </a>
+                <Link
+                  href="/employers"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 backdrop-blur-md px-5 sm:px-6 py-3 sm:py-3.5 text-[14px] sm:text-[15px] font-semibold text-white transition-colors"
+                >
+                  Hire Talent
+                </Link>
+              </div>
+            </div>
+
           </div>
         </section>
 
