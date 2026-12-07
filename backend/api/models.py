@@ -41,3 +41,18 @@ class CandidateCV(models.Model):
 
     def __str__(self):
         return self.full_name or f'CV #{self.pk}'
+
+
+class SSWRegistration(models.Model):
+    """Submission of the 'SSW Agriculture Interview Registration 2027' form."""
+    name = models.CharField(max_length=200)
+    age = models.CharField(max_length=20, blank=True)
+    phone = models.CharField(max_length=100)
+    data = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+
+    def __str__(self):
+        return f'{self.name} ({self.phone})'

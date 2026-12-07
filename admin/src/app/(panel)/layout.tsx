@@ -48,6 +48,9 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
           <Link href="/cvs" className="rounded px-3 py-2 hover:bg-gray-800">
             <T en="CVs" jp="履歴書一覧" />
           </Link>
+          <Link href="/registrations" className="rounded px-3 py-2 hover:bg-gray-800">
+            <T en="Registrations" jp="SSW登録" />
+          </Link>
           <form action={logout} className="md:mt-auto">
             <button className="w-full rounded px-3 py-2 text-left hover:bg-gray-800 cursor-pointer">
               <T en="Sign out" jp="ログアウト" />

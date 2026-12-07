@@ -92,7 +92,7 @@ export default function JobsBoard() {
           </p>
           <div className="flex flex-wrap gap-6 sm:gap-10 mt-8 font-['Inter',sans-serif]">
             <Stat value={jobs.length.toString()} label="Active job posts" />
-            <Stat value={totalOpenings.toString()} label="Total openings" />
+            {totalOpenings > 0 && <Stat value={totalOpenings.toString()} label="Total openings" />}
             <Stat value={allSectors.length.toString()} label="Sectors hiring" />
           </div>
         </div>
@@ -160,7 +160,7 @@ export default function JobsBoard() {
                       </div>
                       <div className="flex justify-between text-[12.5px] text-[#737783] mt-1.5">
                         <span>{d.note}</span>
-                        <span className="shrink-0 ml-2">{count} openings</span>
+                        {count > 0 && <span className="shrink-0 ml-2">{count} openings</span>}
                       </div>
                     </button>
                   </li>
@@ -261,8 +261,8 @@ function JobCard({ job, onView }: { job: Job; onView: () => void }) {
       </div>
 
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-[14px]">
-        <Info term="Salary" value={job.salary} />
-        <Info term="Openings" value={`${job.openings} positions`} />
+        {job.salary && <Info term="Salary" value={job.salary} />}
+        {job.openings > 0 && <Info term="Openings" value={`${job.openings} positions`} />}
         <Info term="Visa" value={job.visa} />
         <Info term="Language" value={job.language} />
       </dl>
@@ -338,8 +338,8 @@ function JobDetailsModal({ job, onClose }: { job: Job; onClose: () => void }) {
         </span>
 
         <dl className="grid grid-cols-2 gap-x-4 gap-y-4 text-[14px] mt-5 p-4 rounded-[12px] bg-[#f6f6f7]">
-          <Info term="Salary" value={job.salary} />
-          <Info term="Openings" value={`${job.openings} positions`} />
+          {job.salary && <Info term="Salary" value={job.salary} />}
+          {job.openings > 0 && <Info term="Openings" value={`${job.openings} positions`} />}
           <Info term="Visa" value={job.visa} />
           <Info term="Language" value={job.language} />
           <Info term="Experience" value={job.experience} />

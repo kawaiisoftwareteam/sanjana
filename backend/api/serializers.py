@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import CandidateCV, Job
+from .models import CandidateCV, Job, SSWRegistration
 
 
 class JobSerializer(serializers.ModelSerializer):
@@ -13,3 +13,10 @@ class CandidateCVSerializer(serializers.ModelSerializer):
     class Meta:
         model = CandidateCV
         fields = '__all__'
+
+
+class SSWRegistrationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SSWRegistration
+        fields = '__all__'
+        read_only_fields = ('created_at',)

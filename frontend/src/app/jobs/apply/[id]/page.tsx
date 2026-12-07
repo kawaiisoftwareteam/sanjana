@@ -53,8 +53,8 @@ export default async function ApplyPage({ params }: { params: Promise<{ id: stri
                   {job.city}, {job.country}
                 </p>
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] mt-5">
-                  <Info term="Salary" value={job.salary} />
-                  <Info term="Openings" value={`${job.openings} positions`} />
+                  {job.salary && <Info term="Salary" value={job.salary} />}
+                  {job.openings > 0 && <Info term="Openings" value={`${job.openings} positions`} />}
                   <Info term="Visa" value={job.visa} />
                   <Info term="Language" value={job.language} />
                 </dl>
