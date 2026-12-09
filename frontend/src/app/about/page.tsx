@@ -111,7 +111,7 @@ export default function AboutPage() {
               Our Heritage &amp; Specialty
             </span>
             <h2 className="font-bold text-[#171b1c] text-[28px] sm:text-[40px] leading-tight">
-              16+ Years of Management Excellence in Global Mobility
+              25+ Years of Management Excellence in Global Mobility
             </h2>
             <p className="text-[#686868] text-base sm:text-[17.5px] leading-relaxed">
               Operating under <strong>Recruiting Licence (RL-711)</strong>, Sanjana International is committed to supporting employers through organized recruitment, candidate evaluation, practical technical trade assessments, and intensive workforce preparation.
@@ -129,8 +129,8 @@ export default function AboutPage() {
           <div className="lg:col-span-6">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
               <img
-                src="/images/orientation.jpg"
-                alt="Sanjana International Orientation"
+                src="/about/office-team.webp"
+                alt="Sanjana International Office"
                 className="size-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-8">

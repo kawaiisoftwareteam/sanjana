@@ -187,6 +187,27 @@ export default function SiteFooter() {
                 </p>
               </div>
 
+              <div className="border-l-2 border-[#c1262e] pl-3 py-0.5 mt-1">
+                <p className="font-semibold text-white">SSW Training Center</p>
+                <p className="text-[#a7a9ac] leading-relaxed">
+                  Achieve Japan ·{" "}
+                  <a
+                    href="https://achievejapanssw.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white hover:underline"
+                  >
+                    https://achievejapanssw.com/
+                  </a>
+                </p>
+                <p className="text-[#a7a9ac] leading-relaxed mt-0.5">
+                  House # 11, Banasree Main Rd, Dhaka 1219
+                </p>
+                <p className="text-white/80 mt-1">
+                  Tel: +880 1901-850574
+                </p>
+              </div>
+
               <div className="border-l-2 border-white/30 pl-3 py-0.5 mt-1">
                 <p className="font-semibold text-white">Japan Coordination Office (Tokyo)</p>
                 <p className="text-[#a7a9ac] leading-relaxed">
