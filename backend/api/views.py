@@ -339,3 +339,40 @@ class LoginView(APIView):
             return Response({'detail': 'Invalid username or password'}, status=400)
         token, _ = Token.objects.get_or_create(user=user)
         return Response({'token': token.key})
+
+
+def _translate_en_to_ja(text: str) -> str:
+    s = text.strip()
+    if not s or len(s) > 1000:
+        return text
+    if re.fullmatch(r'[\d\-./:+()%\s,·|•]+', s):
+        return text
+    if re.search(r'[\u3040-\u30ff\u4e00-\u9faf]', s):
+        return text
+    try:
+        q = urllib.parse.quote(s)
+        url = f'https://api.mymemory.translated.net/get?q={q}&langpair=en|ja'
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=6) as r:
+            payload = json.loads(r.read().decode('utf-8'))
+        translated = (payload.get('responseData') or {}).get('translatedText') or ''
+        return translated.strip() or text
+    except Exception:
+        return text
+
+
+class TranslateBatchView(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        texts = request.data.get('texts')
+        if not isinstance(texts, list):
+            return Response({'translations': {}})
+        unique = [t for t in dict.fromkeys(str(x).strip() for x in texts if isinstance(x, str)) if t][:40]
+        out = {}
+        if unique:
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                for orig, ja in pool.map(lambda s: (s, _translate_en_to_ja(s)), unique):
+                    out[orig] = ja
+        return Response({'translations': out})

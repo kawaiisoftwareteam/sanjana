@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { API_URL } from "@/lib/api";
+import { useLanguage } from "@/lib/i18n";
 import {
   cvSections,
   type CvData,
@@ -32,7 +33,7 @@ const OPTION_JP: Record<string, string> = {
 
 export default function CvBuilder() {
   const [data, setData] = useState<CvData>({});
-  const [formLang, setFormLang] = useState<"en" | "jp">("en");
+  const { lang: formLang, setLang: setFormLang } = useLanguage();
   const [photoError, setPhotoError] = useState("");
   const [step, setStep] = useState(0);
   const [savedAt, setSavedAt] = useState<Date | null>(null);

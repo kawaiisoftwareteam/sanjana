@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "@/lib/i18n";
 import NavDropdown, { NavDropdownLink } from "./NavDropdown";
 
 const logoImg = "/figma/28a48.svg";
@@ -60,6 +61,7 @@ interface SiteHeaderProps {
 export default function SiteHeader({ activeHref }: SiteHeaderProps) {
   const pathname = usePathname();
   const currentPath = activeHref || pathname || "/";
+  const { lang, setLang } = useLanguage();
 
   const headerRef = useRef<HTMLElement | null>(null);
   const headerInnerRef = useRef<HTMLDivElement | null>(null);
@@ -376,8 +378,31 @@ export default function SiteHeader({ activeHref }: SiteHeaderProps) {
                 />
               </li>
 
-              {/* Mobile-only CTA inside menu */}
-              <li className="w-full pt-3 mt-2 border-t border-black/10 sm:hidden">
+              {/* Mobile-only Language Switcher & CTA inside menu */}
+              <li className="w-full pt-3 mt-2 border-t border-black/10 sm:hidden space-y-2">
+                <div
+                  data-no-translate="true"
+                  className="grid grid-cols-2 rounded-[10px] border border-black/15 bg-[#f7f7f8] p-1"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLang("en")}
+                    className={`h-[36px] rounded-[7px] text-[13px] font-semibold transition-colors cursor-pointer ${
+                      lang === "en" ? "bg-[#171b1c] text-white" : "text-[#555] hover:text-[#171b1c]"
+                    }`}
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLang("jp")}
+                    className={`h-[36px] rounded-[7px] text-[13px] font-semibold transition-colors cursor-pointer ${
+                      lang === "jp" ? "bg-[#171b1c] text-white" : "text-[#555] hover:text-[#171b1c]"
+                    }`}
+                  >
+                    日本語
+                  </button>
+                </div>
                 <Link
                   href="/contact"
                   onClick={closeMobileMenu}
@@ -387,6 +412,31 @@ export default function SiteHeader({ activeHref }: SiteHeaderProps) {
                 </Link>
               </li>
             </ul>
+
+            {/* Desktop / Tablet Language Switcher */}
+            <div
+              data-no-translate="true"
+              className="hidden sm:inline-flex items-center rounded-[10px] border border-black/15 bg-[#f7f7f8] p-1 shrink-0"
+            >
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`h-[32px] lg:h-[36px] px-2.5 lg:px-3 rounded-[7px] text-[12.5px] lg:text-[13px] font-semibold transition-colors cursor-pointer ${
+                  lang === "en" ? "bg-[#171b1c] text-white" : "text-[#555] hover:text-[#171b1c]"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("jp")}
+                className={`h-[32px] lg:h-[36px] px-2.5 lg:px-3 rounded-[7px] text-[12.5px] lg:text-[13px] font-semibold transition-colors cursor-pointer ${
+                  lang === "jp" ? "bg-[#171b1c] text-white" : "text-[#555] hover:text-[#171b1c]"
+                }`}
+              >
+                日本語
+              </button>
+            </div>
 
             {/* Desktop / Tablet CTA Button */}
             <Link

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -42,7 +43,7 @@ gtag('js', new Date());`,
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-white text-[#171717] overflow-x-hidden"
       >
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );
