@@ -246,8 +246,15 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 function JobCard({ job, onView }: { job: Job; onView: () => void }) {
   return (
-    <article className="bg-white rounded-[18px] border border-black/5 shadow-sm hover:shadow-md transition-shadow p-5 sm:p-6 flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-3">
+    <article className="bg-white rounded-[18px] border border-black/5 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+      {job.image && (
+        <div className="aspect-[16/9] w-full overflow-hidden bg-gray-100">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={job.image} alt={job.title} className="size-full object-cover" />
+        </div>
+      )}
+      <div className="p-5 sm:p-6 flex flex-col gap-4 flex-1">
+        <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[#cc0a2f] text-[13px] font-semibold uppercase tracking-wide">{job.sector}</p>
           <h3 className="font-bold text-[#151719] text-[20px] leading-tight mt-1">{job.title}</h3>
@@ -289,6 +296,7 @@ function JobCard({ job, onView }: { job: Job; onView: () => void }) {
         >
           Apply Now
         </Link>
+      </div>
       </div>
     </article>
   );

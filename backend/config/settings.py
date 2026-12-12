@@ -155,3 +155,5 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework.authentication.TokenAuthentication'],
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAdminUser'],
 }
+
+DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024

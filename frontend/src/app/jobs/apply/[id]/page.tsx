@@ -41,12 +41,19 @@ export default async function ApplyPage({ params }: { params: Promise<{ id: stri
                 ? "Fill in your details and our team will contact you within 2–3 working days."
                 : "Tell us about yourself and we’ll contact you when a matching opening comes in."}
             </p>
-            <ApplyForm jobTitle={job?.title ?? "General Registration"} />
+            <ApplyForm jobId={id} jobTitle={job?.title ?? "General Registration"} />
           </div>
 
           {job && (
             <aside className="lg:col-span-5 xl:col-span-4 order-1 lg:order-2">
-              <div className="bg-white rounded-[18px] border border-black/5 shadow-sm p-5 sm:p-6 lg:sticky lg:top-[108px]">
+              <div className="bg-white rounded-[18px] border border-black/5 shadow-sm overflow-hidden lg:sticky lg:top-[108px]">
+                {job.image && (
+                  <div className="aspect-[16/9] w-full overflow-hidden bg-gray-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={job.image} alt={job.title} className="size-full object-cover" />
+                  </div>
+                )}
+                <div className="p-5 sm:p-6">
                 <p className="text-[#cc0a2f] text-[13px] font-semibold uppercase tracking-wide">{job.sector}</p>
                 <h2 className="font-bold text-[#151719] text-[20px] leading-tight mt-1">{job.title}</h2>
                 <p className="text-[#737783] text-[14.5px] mt-1">
@@ -64,6 +71,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ id: stri
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
+                </div>
               </div>
             </aside>
           )}

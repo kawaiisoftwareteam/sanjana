@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "@/lib/i18n";
 import NavDropdown, { NavDropdownLink } from "./NavDropdown";
 
-const logoImg = "/figma/28a48.svg";
+const logoImg = "/logo/logo.webp";
 
 export const japanProgramLinks: NavDropdownLink[] = [
   {

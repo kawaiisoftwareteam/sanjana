@@ -79,25 +79,60 @@ const fields: Field[] = [
 const inputCls =
   "h-[48px] w-full rounded-[10px] border border-black/15 bg-white px-3 text-[15px] text-[#151719] focus:outline-2 focus:outline-[#cc0a2f]";
 
-export default function ApplyForm({ jobTitle }: { jobTitle: string }) {
+export default function ApplyForm({ jobId, jobTitle }: { jobId?: string; jobTitle: string }) {
+  const isConstruction = jobId === "ssw-construction-2026";
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "failed">("idle");
   const [error, setError] = useState("");
+  const [cvFile, setCvFile] = useState<{ name: string; dataUrl: string } | null>(null);
+  const [cvError, setCvError] = useState("");
 
   const router = useRouter();
+
+  const onCvChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setCvError("");
+    const file = e.target.files?.[0];
+    if (!file) {
+      setCvFile(null);
+      return;
+    }
+    if (file.size > 1024 * 1024) {
+      setCvError("CV ফাইলের সাইজ সর্বোচ্চ 1 MB হতে পারবে।");
+      setCvFile(null);
+      e.target.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setCvFile({ name: file.name, dataUrl: reader.result });
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
     const data: Record<string, string> = {};
-    fields.forEach((f) => {
-      data[f.key] =
-        f.kind === "multi" ? fd.getAll(f.key).map(String).join(", ") : String(fd.get(f.key) ?? "").trim();
-    });
-    if (!data.sswSkillTest) {
-      setError("অন্তত একটি অপশন বেছে নিন: SSW Skill Test পাশ?");
-      setStatus("failed");
-      return;
+
+    if (isConstruction) {
+      data.name = String(fd.get("name") ?? "").trim();
+      data.phone = String(fd.get("phone") ?? "").trim();
+      if (cvFile) {
+        data.cvFileName = cvFile.name;
+        data.cvFileData = cvFile.dataUrl;
+      }
+    } else {
+      fields.forEach((f) => {
+        data[f.key] =
+          f.kind === "multi" ? fd.getAll(f.key).map(String).join(", ") : String(fd.get(f.key) ?? "").trim();
+      });
+      if (!data.sswSkillTest) {
+        setError("অন্তত একটি অপশন বেছে নিন: SSW Skill Test পাশ?");
+        setStatus("failed");
+        return;
+      }
     }
     data.job = jobTitle;
 
@@ -107,7 +142,7 @@ export default function ApplyForm({ jobTitle }: { jobTitle: string }) {
       const res = await fetch(`${API_URL}/registrations/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: data.name, age: data.age, phone: data.phone, data }),
+        body: JSON.stringify({ name: data.name, age: data.age ?? "", phone: data.phone, data }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus("done");
@@ -123,7 +158,53 @@ export default function ApplyForm({ jobTitle }: { jobTitle: string }) {
         <span className="text-[#cc0a2f]">*</span> আবশ্যক
       </p>
 
-      {fields.map((f) =>
+      {isConstruction ? (
+        <>
+          <label className="flex flex-col gap-1.5 text-[15px] font-medium text-[#151719]">
+            <span>
+              নাম <span className="text-[#cc0a2f]">*</span>
+            </span>
+            <input
+              name="name"
+              type="text"
+              required
+              placeholder="আপনার পুরো নাম লিখুন"
+              autoComplete="name"
+              className={inputCls}
+            />
+          </label>
+          <label className="flex flex-col gap-1.5 text-[15px] font-medium text-[#151719]">
+            <span>
+              ফোন নংঃ <span className="text-[#cc0a2f]">*</span>
+            </span>
+            <input
+              name="phone"
+              type="tel"
+              required
+              placeholder="যেমন: 01XXXXXXXXX"
+              inputMode="tel"
+              autoComplete="tel"
+              className={inputCls}
+            />
+          </label>
+          <label className="flex flex-col gap-1.5 text-[15px] font-medium text-[#151719]">
+            <span>
+              CV <span className="text-[#737783] font-normal">(ঐচ্ছিক / Optional — সর্বোচ্চ 1 MB)</span>
+            </span>
+            <input
+              type="file"
+              accept=".pdf,.doc,.docx,image/*"
+              onChange={onCvChange}
+              className="w-full rounded-[10px] border border-black/15 bg-white px-3 py-2.5 text-[14px] text-[#151719] file:mr-3 file:rounded-[8px] file:border-0 file:bg-[#f1f2f4] file:px-3 file:py-1.5 file:font-semibold file:cursor-pointer"
+            />
+            {cvFile && (
+              <span className="text-[12.5px] text-[#166534]">✓ সংযুক্ত: {cvFile.name}</span>
+            )}
+            {cvError && <span className="text-[12.5px] text-[#cc0a2f]">{cvError}</span>}
+          </label>
+        </>
+      ) : (
+        fields.map((f) =>
         f.kind === "text" ? (
           <label key={f.key} className="flex flex-col gap-1.5 text-[15px] font-medium text-[#151719]">
             <span>
@@ -160,7 +241,7 @@ export default function ApplyForm({ jobTitle }: { jobTitle: string }) {
             ))}
           </fieldset>
         ),
-      )}
+      ))}
 
       {status === "failed" && (
         <p role="alert" className="text-[14.5px] text-[#a60826] font-medium">

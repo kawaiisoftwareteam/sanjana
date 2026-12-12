@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 
-const imgSubtract1 = "/figma/5196c.svg";
+const imgSubtract1 = "/logo/logo.webp";
 const imgGemini = "/figma/f710d.webp";
 
 export default function SiteFooter() {
