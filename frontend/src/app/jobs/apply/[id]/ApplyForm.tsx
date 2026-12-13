@@ -119,6 +119,12 @@ export default function ApplyForm({ jobId, jobTitle }: { jobId?: string; jobTitl
     if (isConstruction) {
       data.name = String(fd.get("name") ?? "").trim();
       data.phone = String(fd.get("phone") ?? "").trim();
+      data.sector = String(fd.get("sector") ?? "").trim();
+      if (!data.sector) {
+        setError("অনুগ্রহ করে একটি সেক্টর নির্বাচন করুন।");
+        setStatus("failed");
+        return;
+      }
       if (cvFile) {
         data.cvFileName = cvFile.name;
         data.cvFileData = cvFile.dataUrl;
@@ -187,6 +193,23 @@ export default function ApplyForm({ jobId, jobTitle }: { jobId?: string; jobTitl
               className={inputCls}
             />
           </label>
+          <fieldset className="flex flex-col gap-2">
+            <legend className="text-[15px] font-medium text-[#151719] mb-1">
+              কোন সেক্টর? <span className="text-[#cc0a2f]">*</span>
+            </legend>
+            {["Civil Engineering", "Building & Plastering", "Lifeline & Equipment"].map((sec, i) => (
+              <label key={sec} className="flex items-center gap-2.5 text-[15px] text-[#4a4d55] cursor-pointer">
+                <input
+                  type="radio"
+                  name="sector"
+                  value={sec}
+                  required={i === 0}
+                  className="size-4 accent-[#cc0a2f]"
+                />
+                <span>{sec}</span>
+              </label>
+            ))}
+          </fieldset>
           <label className="flex flex-col gap-1.5 text-[15px] font-medium text-[#151719]">
             <span>
               CV <span className="text-[#737783] font-normal">(ঐচ্ছিক / Optional — সর্বোচ্চ 1 MB)</span>

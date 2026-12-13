@@ -1,8 +1,19 @@
+import { revalidatePath } from "next/cache";
+import { ConfirmDeleteButton } from "@/components/ConfirmActions";
 import JobFilterSelect from "@/components/JobFilterSelect";
-import { listRegistrations } from "@/lib/registrations";
+import { listRegistrations, removeRegistration } from "@/lib/registrations";
 import { T } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
+
+async function deleteRegistrationAction(formData: FormData) {
+  "use server";
+  const id = String(formData.get("id") ?? "");
+  if (id) {
+    await removeRegistration(id);
+    revalidatePath("/registrations");
+  }
+}
 
 export default async function RegistrationsPage({
   searchParams,
@@ -50,18 +61,20 @@ export default async function RegistrationsPage({
             <tr>
               <th className="px-4 py-3"><T en="Name" jp="氏名" /></th>
               <th className="px-4 py-3"><T en="Job" jp="求人" /></th>
+              <th className="px-4 py-3"><T en="Sector" jp="分野" /></th>
               <th className="px-4 py-3"><T en="Age" jp="年齢" /></th>
               <th className="px-4 py-3"><T en="Phone" jp="電話番号" /></th>
               <th className="px-4 py-3"><T en="Japanese" jp="日本語" /></th>
               <th className="px-4 py-3"><T en="Experience" jp="経験" /></th>
               <th className="px-4 py-3"><T en="CV" jp="履歴書" /></th>
               <th className="px-4 py-3"><T en="Submitted" jp="提出日" /></th>
+              <th className="px-4 py-3 text-right"><T en="Actions" jp="操作" /></th>
             </tr>
           </thead>
           <tbody className="divide-y">
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={10} className="px-4 py-8 text-center text-gray-500">
                   <T en="No registrations yet." jp="登録はまだありません。" />
                 </td>
               </tr>
@@ -72,6 +85,7 @@ export default async function RegistrationsPage({
                   <td className="px-4 py-3 text-gray-600 max-w-[200px] truncate" title={r.data?.job || ""}>
                     {r.data?.job || "—"}
                   </td>
+                  <td className="px-4 py-3 text-gray-600">{r.data?.sector || "—"}</td>
                   <td className="px-4 py-3 text-gray-600">{r.age || "—"}</td>
                   <td className="px-4 py-3 text-gray-600">{r.phone}</td>
                   <td className="px-4 py-3 text-gray-600">{r.data?.japanese || "—"}</td>
@@ -108,6 +122,23 @@ export default async function RegistrationsPage({
                     )}
                   </td>
                   <td className="px-4 py-3 text-gray-500">{new Date(r.created_at).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-right">
+                    <form action={deleteRegistrationAction} className="inline">
+                      <input type="hidden" name="id" value={r.id} />
+                      <ConfirmDeleteButton
+                        title="Delete Registration"
+                        messageEn="Are you sure you want to delete this registration? This cannot be undone."
+                        messageJp="この登録を削除してもよろしいですか？元に戻せません。"
+                        className="inline-flex items-center justify-center rounded-lg border border-gray-200 p-1.5 text-gray-500 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M3 6h18" />
+                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        </svg>
+                      </ConfirmDeleteButton>
+                    </form>
+                  </td>
                 </tr>
               ))
             )}

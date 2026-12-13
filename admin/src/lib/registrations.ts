@@ -26,6 +26,7 @@ export const REGISTRATION_COLUMNS: { key: string; label: string }[] = [
   { key: "wake5am", label: "Wake up 5 AM" },
   { key: "winterReturn", label: "Winter return objection" },
   { key: "winterCleaning", label: "Winter cleaning accepted" },
+  { key: "sector", label: "Sector" },
   { key: "job", label: "Job" },
 ];
 
@@ -38,4 +39,14 @@ export async function listRegistrations(): Promise<Registration[]> {
   if (res.status === 401 || res.status === 403) redirect("/login");
   if (!res.ok) throw new Error(`Failed to load registrations (${res.status})`);
   return res.json();
+}
+
+export async function removeRegistration(id: string) {
+  const token = await getToken();
+  const res = await fetch(`${API_URL}/registrations/${id}/`, {
+    method: "DELETE",
+    cache: "no-store",
+    headers: token ? { Authorization: `Token ${token}` } : {},
+  });
+  if (res.status === 401 || res.status === 403) redirect("/login");
 }
