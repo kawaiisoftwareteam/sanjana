@@ -100,10 +100,35 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       if (savedLang === "en" || savedLang === "jp") {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- sync persisted site language
         setLangState(savedLang);
+        return;
       }
     } catch {
       /* ignore storage errors */
     }
+
+    // First visit: auto-switch to Japanese when opened from Japan (geo-IP + Asia/Tokyo timezone)
+    let cancelled = false;
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz === "Asia/Tokyo") {
+        setLangState("jp");
+      }
+    } catch {
+      /* ignore */
+    }
+    fetch("https://api.country.is/")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((geo) => {
+        if (!cancelled && geo?.country === "JP") {
+          setLangState("jp");
+        }
+      })
+      .catch(() => {
+        /* geo lookup optional */
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const setLang = useCallback((next: SiteLang) => {

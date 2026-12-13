@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/tracking";
 
 const roles = ["Employer", "Candidate", "IT Recruitment", "Other"] as const;
 
@@ -21,6 +22,7 @@ export default function ContactForm() {
     e.preventDefault();
     // TODO: send to backend / email service
     setSubmitted(true);
+    trackEvent("Contact", { role, content_category: "contact_form" }, { isStandardMeta: true, gtmEvent: "contact_form_submit" });
     e.currentTarget.reset();
   };
 

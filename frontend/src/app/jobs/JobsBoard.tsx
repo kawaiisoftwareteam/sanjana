@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import Dropdown from "@/components/Dropdown";
+import { trackEvent } from "@/lib/tracking";
 import { jobs, sectorDemand, allSectors, allVisas, type Job, type Demand } from "@/data/jobs";
 
 const allCities = Array.from(new Set(jobs.map((j) => j.city))).sort();
@@ -217,7 +218,24 @@ export default function JobsBoard() {
           ) : (
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
               {results.map((j) => (
-                <JobCard key={j.id} job={j} onView={() => setViewing(j)} />
+                <JobCard
+                  key={j.id}
+                  job={j}
+                  onView={() => {
+                    trackEvent(
+                      "ViewContent",
+                      {
+                        job_id: j.id,
+                        job_title: j.title,
+                        sector: j.sector,
+                        country: j.country,
+                        content_category: "job_listing",
+                      },
+                      { isStandardMeta: true, gtmEvent: "view_job_details" },
+                    );
+                    setViewing(j);
+                  }}
+                />
               ))}
             </div>
           )}
@@ -292,6 +310,13 @@ function JobCard({ job, onView }: { job: Job; onView: () => void }) {
         </button>
         <Link
           href={`/jobs/apply/${job.id}`}
+          onClick={() =>
+            trackEvent(
+              "ApplyNowClick",
+              { job_id: job.id, job_title: job.title, sector: job.sector, content_category: "apply_click" },
+              { isStandardMeta: false, gtmEvent: "apply_now_click" },
+            )
+          }
           className="flex-1 h-[46px] rounded-[10px] bg-[#cc0a2f] hover:bg-[#a60826] text-white font-bold text-[15px] transition-colors cursor-pointer inline-flex items-center justify-center"
         >
           Apply Now
@@ -380,6 +405,13 @@ function JobDetailsModal({ job, onClose }: { job: Job; onClose: () => void }) {
           </button>
           <Link
             href={`/jobs/apply/${job.id}`}
+            onClick={() =>
+              trackEvent(
+                "ApplyNowClick",
+                { job_id: job.id, job_title: job.title, sector: job.sector, content_category: "apply_click" },
+                { isStandardMeta: false, gtmEvent: "apply_now_click" },
+              )
+            }
             className="flex-1 h-[48px] rounded-[10px] bg-[#cc0a2f] hover:bg-[#a60826] text-white font-bold text-[15px] transition-colors cursor-pointer inline-flex items-center justify-center"
           >
             Apply Now

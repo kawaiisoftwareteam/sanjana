@@ -1,6 +1,8 @@
 import json
+import os
 import re
 import threading
+import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -476,3 +478,70 @@ class TranslateBatchView(APIView):
             return Response({'translations': {}})
         unique = [t for t in dict.fromkeys(str(x).strip() for x in texts if isinstance(x, str)) if t][:60]
         return Response({'translations': _translate_batch_en_to_ja(unique)})
+
+
+_SAFE_CAPI_KEYS = {
+    'job_id', 'job_title', 'sector', 'country', 'content_name',
+    'content_category', 'role', 'utm_source', 'utm_medium',
+    'utm_campaign', 'utm_term', 'utm_content', 'button_label',
+}
+
+
+class MetaCapiView(APIView):
+    """Server-side Meta Conversions API endpoint with strict PII/sensitive-data filtering."""
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        event_name = str(request.data.get('event_name') or '').strip()[:64]
+        event_id = str(request.data.get('event_id') or '').strip()[:128]
+        event_source_url = str(request.data.get('event_source_url') or '').strip()[:500]
+        raw_custom = request.data.get('custom_data')
+        if not event_name or not event_id:
+            return Response({'detail': 'event_name and event_id are required'}, status=400)
+
+        custom_data = {}
+        if isinstance(raw_custom, dict):
+            for k, v in raw_custom.items():
+                if k in _SAFE_CAPI_KEYS and isinstance(v, (str, int, float, bool)):
+                    custom_data[k] = str(v)[:200] if isinstance(v, str) else v
+
+        pixel_id = os.environ.get('META_PIXEL_ID', '1708388337297926')
+        access_token = os.environ.get('META_CAPI_ACCESS_TOKEN', '').strip()
+        test_code = os.environ.get('META_TEST_EVENT_CODE', '').strip()
+
+        ip = (request.META.get('HTTP_X_FORWARDED_FOR') or request.META.get('REMOTE_ADDR') or '').split(',')[0].strip()
+        ua = request.META.get('HTTP_USER_AGENT', '')
+
+        event_payload = {
+            'event_name': event_name,
+            'event_time': int(time.time()),
+            'event_id': event_id,
+            'action_source': 'website',
+            'event_source_url': event_source_url,
+            'user_data': {
+                **({'client_ip_address': ip} if ip else {}),
+                **({'client_user_agent': ua} if ua else {}),
+            },
+            'custom_data': custom_data,
+        }
+
+        if not access_token:
+            return Response({'status': 'ready', 'deduplicated_event_id': event_id, 'pixel_id': pixel_id})
+
+        body: dict = {'data': [event_payload]}
+        if test_code:
+            body['test_event_code'] = test_code
+
+        try:
+            url = f'https://graph.facebook.com/v21.0/{pixel_id}/events?access_token={urllib.parse.quote(access_token)}'
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(body).encode('utf-8'),
+                headers={'Content-Type': 'application/json'},
+            )
+            with urllib.request.urlopen(req, timeout=8) as r:
+                meta_resp = json.loads(r.read().decode('utf-8'))
+            return Response({'status': 'sent', 'deduplicated_event_id': event_id, 'meta': meta_resp})
+        except Exception as exc:
+            return Response({'status': 'error', 'detail': str(exc)}, status=502)

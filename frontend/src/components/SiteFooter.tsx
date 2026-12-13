@@ -221,11 +221,26 @@ export default function SiteFooter() {
                 </p>
               </div>
 
-              <div className="mt-2 text-xs text-[#8e9094]">
-                Email:{" "}
-                <a href="mailto:info@sanjanahr.com" className="text-white hover:underline">
-                  info@sanjanahr.com
+              <div className="mt-2 text-xs text-[#8e9094] flex flex-wrap items-center gap-3">
+                <span>
+                  Email:{" "}
+                  <a href="mailto:info@sanjanahr.com" className="text-white hover:underline">
+                    info@sanjanahr.com
+                  </a>
+                </span>
+                <span>·</span>
+                <a
+                  href="https://wa.me/8801901850573"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:underline"
+                >
+                  WhatsApp: +880 1901-850573
                 </a>
+                <span>·</span>
+                <Link href="/privacy-policy" className="text-white/80 hover:text-white hover:underline">
+                  Privacy Policy
+                </Link>
               </div>
             </div>
           </div>

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { API_URL } from "@/lib/api";
+import { trackEvent } from "@/lib/tracking";
 
 type Text = { kind: "text"; key: string; label: string; type?: string; numeric?: boolean; placeholder?: string };
 type Choice = { kind: "choice" | "multi"; key: string; label: string; options: string[] };
@@ -88,6 +89,14 @@ export default function ApplyForm({ jobId, jobTitle }: { jobId?: string; jobTitl
 
   const router = useRouter();
 
+  useEffect(() => {
+    trackEvent(
+      "ViewContent",
+      { job_id: jobId || "general", job_title: jobTitle, content_category: "job_apply_page" },
+      { isStandardMeta: true, gtmEvent: "view_job_details" },
+    );
+  }, [jobId, jobTitle]);
+
   const onCvChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCvError("");
     const file = e.target.files?.[0];
@@ -152,6 +161,16 @@ export default function ApplyForm({ jobId, jobTitle }: { jobId?: string; jobTitl
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus("done");
+      trackEvent(
+        "Lead",
+        {
+          job_id: jobId || "general",
+          job_title: jobTitle,
+          sector: data.sector || "",
+          content_category: "job_application",
+        },
+        { isStandardMeta: true, gtmEvent: "job_application_submit" },
+      );
     } catch {
       setStatus("failed");
     }
