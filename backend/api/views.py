@@ -1,8 +1,10 @@
 import json
 import re
+import threading
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from django.contrib.auth import authenticate
 from django.db import connection
@@ -341,24 +343,127 @@ class LoginView(APIView):
         return Response({'token': token.key})
 
 
-def _translate_en_to_ja(text: str) -> str:
-    s = text.strip()
-    if not s or len(s) > 1000:
-        return text
-    if re.fullmatch(r'[\d\-./:+()%\s,·|•]+', s):
-        return text
-    if re.search(r'[\u3040-\u30ff\u4e00-\u9faf]', s):
-        return text
+_JA_CACHE_PATH = Path(__file__).resolve().parent.parent / 'ja_cache.json'
+_JA_CACHE_LOCK = threading.Lock()
+
+
+def _load_ja_cache() -> dict:
     try:
-        q = urllib.parse.quote(s)
+        if _JA_CACHE_PATH.exists():
+            return json.loads(_JA_CACHE_PATH.read_text('utf-8'))
+    except Exception:
+        pass
+    return {}
+
+
+def _save_ja_cache(cache: dict) -> None:
+    try:
+        _JA_CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False), 'utf-8')
+    except Exception:
+        pass
+
+
+def _google_translate_batch(lines: list[str]) -> list[str] | None:
+    if not lines:
+        return []
+    safe_lines = [s.replace('\n', ' ').strip() for s in lines]
+    joined = '\n'.join(safe_lines)
+    try:
+        q = urllib.parse.quote(joined)
+        url = f'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ja&dt=t&q={q}'
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            payload = json.loads(r.read().decode('utf-8'))
+        translated_joined = ''.join(part[0] for part in payload[0] if part and part[0])
+        parts = [p.strip() for p in translated_joined.split('\n')]
+        if len(parts) == len(lines):
+            return parts
+    except Exception:
+        pass
+    return None
+
+
+def _translate_single_fallback(text: str) -> str:
+    try:
+        q = urllib.parse.quote(text)
+        url = f'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ja&dt=t&q={q}'
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=6) as r:
+            payload = json.loads(r.read().decode('utf-8'))
+        res = ''.join(part[0] for part in payload[0] if part and part[0]).strip()
+        if res and res != text:
+            return res
+    except Exception:
+        pass
+    try:
+        q = urllib.parse.quote(text)
         url = f'https://api.mymemory.translated.net/get?q={q}&langpair=en|ja'
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=6) as r:
             payload = json.loads(r.read().decode('utf-8'))
-        translated = (payload.get('responseData') or {}).get('translatedText') or ''
-        return translated.strip() or text
+        res = ((payload.get('responseData') or {}).get('translatedText') or '').strip()
+        if res and res != text:
+            return res
     except Exception:
-        return text
+        pass
+    return text
+
+
+def _translate_batch_en_to_ja(texts: list[str]) -> dict[str, str]:
+    with _JA_CACHE_LOCK:
+        cache = _load_ja_cache()
+
+    out: dict[str, str] = {}
+    missing: list[str] = []
+    for raw in texts:
+        s = raw.strip()
+        if not s or len(s) > 1000 or re.fullmatch(r'[\d\-./:+()%\s,·|•@]+', s) or re.search(r'[\u3040-\u30ff\u4e00-\u9faf]', s):
+            continue
+        if s in cache:
+            out[s] = cache[s]
+        else:
+            missing.append(s)
+
+    if not missing:
+        return out
+
+    new_entries: dict[str, str] = {}
+    # Group into ~1200-char batches so Google Translate handles all of them in 1-2 requests
+    chunk: list[str] = []
+    chunk_len = 0
+    chunks: list[list[str]] = []
+    for item in missing:
+        if chunk and chunk_len + len(item) + 1 > 1200:
+            chunks.append(chunk)
+            chunk = [item]
+            chunk_len = len(item)
+        else:
+            chunk.append(item)
+            chunk_len += len(item) + 1
+    if chunk:
+        chunks.append(chunk)
+
+    for c in chunks:
+        res_list = _google_translate_batch(c)
+        if res_list is not None:
+            for orig, ja in zip(c, res_list):
+                if ja and ja != orig:
+                    out[orig] = ja
+                    new_entries[orig] = ja
+        else:
+            for orig in c:
+                ja = _translate_single_fallback(orig)
+                if ja and ja != orig:
+                    out[orig] = ja
+                    new_entries[orig] = ja
+
+    if new_entries:
+        with _JA_CACHE_LOCK:
+            latest = _load_ja_cache()
+            latest.update(new_entries)
+            _save_ja_cache(latest)
+
+    return out
 
 
 class TranslateBatchView(APIView):
@@ -369,10 +474,5 @@ class TranslateBatchView(APIView):
         texts = request.data.get('texts')
         if not isinstance(texts, list):
             return Response({'translations': {}})
-        unique = [t for t in dict.fromkeys(str(x).strip() for x in texts if isinstance(x, str)) if t][:40]
-        out = {}
-        if unique:
-            with ThreadPoolExecutor(max_workers=6) as pool:
-                for orig, ja in pool.map(lambda s: (s, _translate_en_to_ja(s)), unique):
-                    out[orig] = ja
-        return Response({'translations': out})
+        unique = [t for t in dict.fromkeys(str(x).strip() for x in texts if isinstance(x, str)) if t][:60]
+        return Response({'translations': _translate_batch_en_to_ja(unique)})

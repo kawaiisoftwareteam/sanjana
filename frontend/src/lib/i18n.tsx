@@ -3,11 +3,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { API_URL } from "./api";
+import jaDict from "./jaDict.json";
 
 export type SiteLang = "en" | "jp";
 
 const LANG_KEY = "sanjana-site-lang";
-const CACHE_KEY = "sanjana-jp-cache-v1";
+const CACHE_KEY = "sanjana-jp-cache-v2";
 
 /** Instant curated Japanese dictionary for navigation, footer, CTAs, and common labels. */
 const EN_TO_JP: Record<string, string> = {
@@ -86,14 +87,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<SiteLang>("en");
   const [translating, setTranslating] = useState(false);
   const originalsRef = useRef<WeakMap<Text, string>>(new WeakMap());
-  const cacheRef = useRef<Record<string, string>>({ ...EN_TO_JP });
+  const cacheRef = useRef<Record<string, string>>({ ...(jaDict as Record<string, string>), ...EN_TO_JP });
   const isApplyingRef = useRef(false);
 
   useEffect(() => {
     try {
       const savedCache = localStorage.getItem(CACHE_KEY);
       if (savedCache) {
-        cacheRef.current = { ...JSON.parse(savedCache), ...EN_TO_JP };
+        cacheRef.current = { ...(jaDict as Record<string, string>), ...JSON.parse(savedCache), ...EN_TO_JP };
       }
       const savedLang = localStorage.getItem(LANG_KEY);
       if (savedLang === "en" || savedLang === "jp") {
@@ -151,13 +152,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         originalsRef.current.set(textNode, orig);
       }
 
-      const trimmed = orig.trim();
+      const trimmed = orig.replace(/\s+/g, " ").trim();
       if (!trimmed || trimmed.length > 900) continue;
       if (/^[\d\-./:+()%\s,·|•@]+$/.test(trimmed)) continue;
       if (/[\u3040-\u30ff\u4e00-\u9faf]/.test(trimmed)) continue;
 
       nodes.push({ node: textNode, orig, trimmed });
-      if (!cacheRef.current[trimmed]) {
+      if (!cacheRef.current[trimmed] && !cacheRef.current[orig.trim()]) {
         missing.add(trimmed);
       }
     }
@@ -166,7 +167,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       isApplyingRef.current = true;
       try {
         for (const { node: textNode, orig, trimmed } of nodes) {
-          const translated = cacheRef.current[trimmed];
+          const translated = cacheRef.current[trimmed] ?? cacheRef.current[orig.trim()];
           if (translated) {
             const lead = orig.match(/^\s*/)?.[0] ?? "";
             const trail = orig.match(/\s*$/)?.[0] ?? "";
@@ -197,7 +198,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
           if (res.ok) {
             const data = await res.json();
             if (data?.translations && typeof data.translations === "object") {
-              Object.assign(cacheRef.current, data.translations);
+              for (const [k, v] of Object.entries(data.translations)) {
+                if (typeof v === "string" && v.trim() && v.trim() !== k) {
+                  cacheRef.current[k] = v.trim();
+                }
+              }
               applyCached();
             }
           }
@@ -222,9 +227,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const timer = window.setTimeout(() => {
+    void translateDomToJp();
+    const raf = window.requestAnimationFrame(() => {
       void translateDomToJp();
-    }, 60);
+    });
 
     let debounce: number | undefined;
     const observer = new MutationObserver(() => {
@@ -232,12 +238,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       window.clearTimeout(debounce);
       debounce = window.setTimeout(() => {
         void translateDomToJp();
-      }, 250);
+      }, 50);
     });
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
-      window.clearTimeout(timer);
+      window.cancelAnimationFrame(raf);
       window.clearTimeout(debounce);
       observer.disconnect();
     };
