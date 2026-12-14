@@ -56,3 +56,22 @@ class SSWRegistration(models.Model):
 
     def __str__(self):
         return f'{self.name} ({self.phone})'
+
+
+class EmployerInquiry(models.Model):
+    """Recruitment inquiry submitted by Japanese / international employers."""
+    company_name = models.CharField(max_length=200)
+    contact_person = models.CharField(max_length=200, blank=True)
+    email = models.CharField(max_length=200)
+    phone = models.CharField(max_length=100, blank=True)
+    industry = models.CharField(max_length=120, blank=True)
+    workers_needed = models.CharField(max_length=50, blank=True)
+    visa_type = models.CharField(max_length=120, blank=True)
+    data = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+
+    def __str__(self):
+        return f'{self.company_name} ({self.email})'

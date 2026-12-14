@@ -1,9 +1,10 @@
 from django.contrib import admin
 
-from .models import CandidateCV, Job, SSWRegistration
+from .models import CandidateCV, EmployerInquiry, Job, SSWRegistration
 
 admin.site.register(Job)
 admin.site.register(CandidateCV)
+admin.site.register(EmployerInquiry)
 
 
 @admin.register(SSWRegistration)

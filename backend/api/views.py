@@ -19,8 +19,8 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import CandidateCV, Job, SSWRegistration
-from .serializers import CandidateCVSerializer, JobSerializer, SSWRegistrationSerializer
+from .models import CandidateCV, EmployerInquiry, Job, SSWRegistration
+from .serializers import CandidateCVSerializer, EmployerInquirySerializer, JobSerializer, SSWRegistrationSerializer
 
 
 def backend_status_page(request):
@@ -326,6 +326,17 @@ class SSWRegistrationViewSet(viewsets.ModelViewSet):
     """Anyone can submit a registration; only authenticated admins can list, view, or delete."""
     queryset = SSWRegistration.objects.all()
     serializer_class = SSWRegistrationSerializer
+
+    def get_permissions(self):
+        if self.action == 'create':
+            return [AllowAny()]
+        return super().get_permissions()
+
+
+class EmployerInquiryViewSet(viewsets.ModelViewSet):
+    """Anyone can submit an employer inquiry; only authenticated admins can view or delete."""
+    queryset = EmployerInquiry.objects.all()
+    serializer_class = EmployerInquirySerializer
 
     def get_permissions(self):
         if self.action == 'create':

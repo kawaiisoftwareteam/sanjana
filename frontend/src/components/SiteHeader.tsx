@@ -366,6 +366,22 @@ export default function SiteHeader({ activeHref }: SiteHeaderProps) {
                 </Link>
               </li>
 
+              {/* Japanese Employers */}
+              <li className="w-full lg:w-auto">
+                <Link
+                  href="/japan-employers"
+                  aria-current={currentPath === "/japan-employers" ? "page" : undefined}
+                  onClick={closeMobileMenu}
+                  className={`block py-2 px-3 lg:py-1.5 lg:px-1 rounded-lg lg:rounded-none whitespace-nowrap transition-colors ${
+                    currentPath === "/japan-employers"
+                      ? "font-semibold text-[#c1262e] bg-[#fff5f5] lg:bg-transparent lg:border-b-2 lg:border-[#c1262e]"
+                      : "font-normal text-[#171b1c] hover:text-[#c1262e] hover:bg-black/5 lg:hover:bg-transparent"
+                  }`}
+                >
+                  Japanese Employers
+                </Link>
+              </li>
+
               {/* Opportunities Dropdown (Employers, Candidates, Jobs) */}
               <li className="w-full lg:w-auto">
                 <NavDropdown
