@@ -5,14 +5,35 @@ import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sanjanahr.com"),
   title: "Sanjana International - Work in Japan",
-  description: "Recruiting Licence (RL-711). Your trusted recruitment partner for skilled professionals, technical specialists, and workforce solutions across international markets.",
+  description:
+    "Recruiting Licence (RL-711). Your trusted recruitment partner for skilled professionals, technical specialists, and workforce solutions across international markets.",
+  alternates: { canonical: "/" },
+  manifest: "/manifest.webmanifest",
+  openGraph: {
+    title: "Sanjana International - Work in Japan",
+    description:
+      "Government-licensed recruitment partner (RL-711, OTIT BGD000036) connecting skilled Bangladeshi talent with Japanese employers.",
+    url: "https://sanjanahr.com/",
+    siteName: "Sanjana International",
+    images: [{ url: "/images/talent-bridge.webp", width: 1400, height: 933, alt: "Sanjana International" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sanjana International - Work in Japan",
+    description:
+      "Government-licensed recruitment partner (RL-711, OTIT BGD000036) for Bangladesh–Japan workforce mobility.",
+    images: ["/images/talent-bridge.webp"],
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  themeColor: "#cc0a2f",
 };
 
 export default function RootLayout({
@@ -30,14 +51,49 @@ export default function RootLayout({
           rel="stylesheet"
         />
         <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "M/S Sanjana International",
+              url: "https://sanjanahr.com",
+              logo: "https://sanjanahr.com/logo/logo.webp",
+              email: "info@sanjanahr.com",
+              telephone: "+8801901850573",
+              address: [
+                {
+                  "@type": "PostalAddress",
+                  streetAddress: "Shatabdi Center, 292 Inner Circular Road, 6-G (6th Floor), Fakirapool",
+                  addressLocality: "Dhaka",
+                  postalCode: "1000",
+                  addressCountry: "BD",
+                },
+                {
+                  "@type": "PostalAddress",
+                  streetAddress: "433 Soft Town Aoyama, 3-1-24 Jingumae, Shibuya-ku",
+                  addressLocality: "Tokyo",
+                  postalCode: "150-0001",
+                  addressCountry: "JP",
+                },
+              ],
+            }),
+          }}
+        />
+        <script
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-PNN9GLHC"
+        />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-KTPKWCH2H4"
         />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`,
+gtag('js', new Date());
+gtag('config', 'G-KTPKWCH2H4');`,
           }}
         />
         {/* Meta Pixel Code (Sanjana International RL-711) */}

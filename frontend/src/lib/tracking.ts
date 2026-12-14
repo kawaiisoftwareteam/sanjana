@@ -121,12 +121,20 @@ export function trackEvent(
   // 2. Meta Conversions API (Server-side with matching event_id for deduplication)
   sendCapiEvent(eventName, eventId, safe);
 
-  // 3. Google Tag Manager / GA4 dataLayer
+  // 3. Google Tag Manager / GA4 dataLayer & gtag
+  const gtmEventName = options?.gtmEvent || eventName;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
-    event: options?.gtmEvent || eventName,
+    event: gtmEventName,
     event_id: eventId,
     page_path: window.location.pathname,
     ...safe,
   });
+  if (typeof window.gtag === "function") {
+    window.gtag("event", gtmEventName, {
+      event_id: eventId,
+      page_path: window.location.pathname,
+      ...safe,
+    });
+  }
 }

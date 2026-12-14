@@ -1,0 +1,21 @@
+{
+  "name": "Sanjana International - Work in Japan",
+  "short_name": "Sanjana HR",
+  "description": "Recruiting Licence (RL-711) & OTIT BGD000036. Your trusted recruitment partner for Bangladesh–Japan workforce mobility.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#cc0a2f",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
