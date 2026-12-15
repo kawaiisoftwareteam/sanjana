@@ -6,15 +6,34 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sanjanahr.com"),
-  title: "Sanjana International - Work in Japan",
+  title: "Sanjana International (RL-711) | Sending Organization in Bangladesh & Global Staffing Agency",
   description:
-    "Recruiting Licence (RL-711). Your trusted recruitment partner for skilled professionals, technical specialists, and workforce solutions across international markets.",
+    "M/S Sanjana International (RL-711, OTIT BGD000036) is a government-licensed sending organization in Bangladesh (BD) and international staffing & recruiting agency supplying skilled workers to Japan and worldwide.",
+  keywords: [
+    "sending organization",
+    "sending organization in bd",
+    "sending organization in bangladesh",
+    "best sending organization in bangladesh",
+    "sending organization in world",
+    "OTIT approved sending organization",
+    "SSW sending organization bangladesh",
+    "TITP sending organization bangladesh",
+    "staffing and recruiting company",
+    "staffing and recruiting agency",
+    "manpower recruiting agency in bangladesh",
+    "overseas recruitment agency dhaka",
+    "japan work visa agency bangladesh",
+    "Sanjana International",
+    "Sanjana HR",
+    "RL-711",
+    "BGD000036",
+  ],
   alternates: { canonical: "/" },
   manifest: "/manifest.webmanifest",
   openGraph: {
-    title: "Sanjana International - Work in Japan",
+    title: "Sanjana International (RL-711) | Sending Organization in Bangladesh & Staffing Agency",
     description:
-      "Government-licensed recruitment partner (RL-711, OTIT BGD000036) connecting skilled Bangladeshi talent with Japanese employers.",
+      "OTIT-approved sending organization in Bangladesh (BGD000036) and global staffing & recruiting partner connecting skilled talent with Japan and international employers.",
     url: "https://sanjanahr.com/",
     siteName: "Sanjana International",
     images: [{ url: "/images/talent-bridge.webp", width: 1400, height: 933, alt: "Sanjana International" }],
@@ -22,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sanjana International - Work in Japan",
+    title: "Sanjana International (RL-711) | Sending Organization in Bangladesh",
     description:
-      "Government-licensed recruitment partner (RL-711, OTIT BGD000036) for Bangladesh–Japan workforce mobility.",
+      "Government-licensed sending organization (RL-711, OTIT BGD000036) and staffing & recruiting agency for Japan and global markets.",
     images: ["/images/talent-bridge.webp"],
   },
 };
@@ -53,31 +72,67 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "M/S Sanjana International",
-              url: "https://sanjanahr.com",
-              logo: "https://sanjanahr.com/logo/logo.webp",
-              email: "info@sanjanahr.com",
-              telephone: "+8801901850573",
-              address: [
-                {
-                  "@type": "PostalAddress",
-                  streetAddress: "Shatabdi Center, 292 Inner Circular Road, 6-G (6th Floor), Fakirapool",
-                  addressLocality: "Dhaka",
-                  postalCode: "1000",
-                  addressCountry: "BD",
-                },
-                {
-                  "@type": "PostalAddress",
-                  streetAddress: "433 Soft Town Aoyama, 3-1-24 Jingumae, Shibuya-ku",
-                  addressLocality: "Tokyo",
-                  postalCode: "150-0001",
-                  addressCountry: "JP",
-                },
-              ],
-            }),
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": ["Organization", "EmploymentAgency"],
+                name: "M/S Sanjana International",
+                alternateName: ["Sanjana International", "Sanjana HR", "RL-711 Sending Organization"],
+                url: "https://sanjanahr.com",
+                logo: "https://sanjanahr.com/logo/logo.webp",
+                email: "info@sanjanahr.com",
+                telephone: "+8801901850573",
+                description:
+                  "OTIT-approved Sending Organization in Bangladesh (BGD000036, Recruiting Licence RL-711) and international staffing & recruiting agency connecting skilled workers to Japan and global employers.",
+                areaServed: ["JP", "BD", "Worldwide"],
+                address: [
+                  {
+                    "@type": "PostalAddress",
+                    streetAddress: "Shatabdi Center, 292 Inner Circular Road, 6-G (6th Floor), Fakirapool",
+                    addressLocality: "Dhaka",
+                    postalCode: "1000",
+                    addressCountry: "BD",
+                  },
+                  {
+                    "@type": "PostalAddress",
+                    streetAddress: "433 Soft Town Aoyama, 3-1-24 Jingumae, Shibuya-ku",
+                    addressLocality: "Tokyo",
+                    postalCode: "150-0001",
+                    addressCountry: "JP",
+                  },
+                ],
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: [
+                  {
+                    "@type": "Question",
+                    name: "Is Sanjana International an OTIT-approved Sending Organization in Bangladesh?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "Yes. M/S Sanjana International operates under Bangladesh Government Recruiting Licence RL-711 and is an official OTIT-approved Sending Organization (BGD000036) for Japan SSW and TITP programs.",
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: "What staffing and recruiting services does Sanjana International provide?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "As a full-service international staffing and recruiting agency, we provide candidate sourcing, technical trade testing, Japanese language training (JLPT/JFT), medical coordination, COE/visa documentation, and ethical overseas deployment.",
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: "Which industries can Japanese and global employers hire for?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "Employers can recruit pre-screened Bangladeshi professionals in Construction, Nursing Care, Manufacturing, Agriculture, Food Processing, Automobile Maintenance, Building Cleaning, Hospitality, and IT & Engineering.",
+                    },
+                  },
+                ],
+              },
+            ]),
           }}
         />
         <script

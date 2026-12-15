@@ -1285,6 +1285,57 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* SEO: Sending Organization & Global Staffing Overview + FAQ */}
+        <section className="w-full bg-[#f8f9fb] py-16 sm:py-20 px-4 sm:px-6 lg:px-12 border-t border-black/5">
+          <div className="max-w-[1520px] mx-auto space-y-10">
+            <div className="max-w-[920px] space-y-3">
+              <p className="text-[#cc0a2f] text-xs font-bold uppercase tracking-wider">
+                OTIT Approved Sending Organization · Global Staffing &amp; Recruiting Agency
+              </p>
+              <h2 className="font-bold text-[#151719] text-[26px] sm:text-[36px] tracking-tight leading-[1.15]">
+                Trusted Sending Organization in Bangladesh (BD) for Japan &amp; Worldwide Recruitment
+              </h2>
+              <p className="text-[#5c606b] text-[15.5px] leading-relaxed">
+                Operating under <strong>Recruiting Licence RL-711</strong> and{" "}
+                <strong>OTIT Sending Organization ID BGD000036</strong>, M/S Sanjana International is a premier
+                sending organization in Bangladesh and international staffing and recruiting company. From our Dhaka
+                headquarters, Banasree SSW Training Center, and Shibuya Tokyo office, we connect vetted Bangladeshi
+                professionals with employers in Japan and across the world.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="rounded-2xl bg-white border border-black/5 p-6 shadow-xs">
+                <h3 className="font-bold text-[#151719] text-[17px]">
+                  Licensed Sending Organization in BD
+                </h3>
+                <p className="text-[#5c606b] text-[14.5px] leading-relaxed mt-2">
+                  Fully authorized by the Government of Bangladesh (RL-711) and Japan&apos;s OTIT (BGD000036) for
+                  ethical SSW, TITP, and 2027 ESD workforce deployment.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white border border-black/5 p-6 shadow-xs">
+                <h3 className="font-bold text-[#151719] text-[17px]">
+                  International Staffing &amp; Recruiting Company
+                </h3>
+                <p className="text-[#5c606b] text-[14.5px] leading-relaxed mt-2">
+                  End-to-end manpower recruiting services including candidate screening, workshop trade testing,
+                  Japanese language training, medical verification, and visa coordination.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white border border-black/5 p-6 shadow-xs">
+                <h3 className="font-bold text-[#151719] text-[17px]">
+                  Dedicated Japan &amp; Global Corridors
+                </h3>
+                <p className="text-[#5c606b] text-[14.5px] leading-relaxed mt-2">
+                  Supplying N4/N3 Japanese-speaking specialists in Construction, Nursing Care, Manufacturing,
+                  Agriculture, Hospitality, and IT &amp; Engineering.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Universal Shared Site Footer */}
