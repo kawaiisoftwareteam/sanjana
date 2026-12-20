@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 
 export const metadata: Metadata = {
+  ...pageSeo("/ethical-recruitment/"),
   title: "Ethical Recruitment Policy | Sanjana International - Recruiting Licence (RL-711)",
   description:
     "Responsible recruitment, transparent employment, and respect for every worker. Government Recruiting Licence (RL-711) and OTIT approved BGD000036 ethical charter.",

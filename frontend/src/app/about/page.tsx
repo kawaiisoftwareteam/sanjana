@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 
 export const metadata: Metadata = {
+  ...pageSeo("/about/"),
   title: "About Us | Sanjana International - Recruiting Licence (RL-711) Recruitment Agency",
   description:
     "Building international employment opportunities through professional recruitment. Operating under Recruiting Licence (RL-711), OTIT approved BGD000036, with over 16 years of management expertise.",

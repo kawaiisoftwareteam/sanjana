@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 
 export const metadata: Metadata = {
+  ...pageSeo("/japan/ssw/"),
   title: "Specified Skilled Worker (SSW) Japan | Sanjana International",
   description:
     "Japan Specified Skilled Worker (SSW) recruitment from Bangladesh. SSW (i) and SSW (ii) across 16+ designated industrial sectors with Japanese language and skills test preparation under Recruiting Licence (RL-711).",

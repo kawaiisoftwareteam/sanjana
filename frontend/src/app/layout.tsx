@@ -76,6 +76,15 @@ export default function RootLayout({
               {
                 "@context": "https://schema.org",
                 "@type": ["Organization", "EmploymentAgency"],
+                "@id": "https://sanjanahr.com/#organization",
+                identifier: [
+                  { "@type": "PropertyValue", name: "Recruiting Licence", value: "RL-711" },
+                  { "@type": "PropertyValue", name: "OTIT Sending Organization ID", value: "BGD000036" },
+                ],
+                knowsAbout: ["Specified Skilled Worker (SSW) Japan", "Technical Intern Training Program (TITP)", "Overseas recruitment from Bangladesh", "Japanese language training (JLPT/JFT)"],
+                contactPoint: [
+                  { "@type": "ContactPoint", contactType: "customer service", telephone: "+8801901850573", email: "info@sanjanahr.com", availableLanguage: ["en", "bn", "ja"] },
+                ],
                 name: "M/S Sanjana International",
                 alternateName: ["Sanjana International", "Sanjana HR", "RL-711 Sending Organization"],
                 url: "https://sanjanahr.com",
@@ -101,6 +110,15 @@ export default function RootLayout({
                     addressCountry: "JP",
                   },
                 ],
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "@id": "https://sanjanahr.com/#website",
+                url: "https://sanjanahr.com/",
+                name: "Sanjana International",
+                inLanguage: ["en", "ja"],
+                publisher: { "@id": "https://sanjanahr.com/#organization" },
               },
               {
                 "@context": "https://schema.org",

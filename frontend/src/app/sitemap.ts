@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy-policy",
   ];
 
-  const now = new Date();
+  const now = new Date("2026-12-20");
   return [
     ...staticRoutes.map((route) => ({
       url: `${BASE}${route}/`,

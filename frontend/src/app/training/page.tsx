@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 
 export const metadata: Metadata = {
+  ...pageSeo("/training/"),
   title: "Training & Development | Sanjana International - Workforce Readiness",
   description:
     "Preparing Bangladeshi talent for global employment through Japanese language instruction (JLPT/JFT), technical trade assessments, 5S culture, and pre-departure orientation under Recruiting Licence (RL-711).",

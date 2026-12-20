@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import SubPageShell from "@/components/SubPageShell";
 
 export const metadata: Metadata = {
+  ...pageSeo("/privacy-policy/"),
   title: "Privacy Policy & Data Protection | Sanjana International",
   description:
     "Privacy Policy, Cookie Policy, and candidate data protection standards of M/S Sanjana International (RL-711).",

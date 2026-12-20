@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 
 export const metadata: Metadata = {
+  ...pageSeo("/services/"),
   title: "Our Services | Sanjana International - Global Workforce Solutions",
   description:
     "Comprehensive manpower recruitment services from Bangladesh. Japan SSW, TITP, IT & engineering, skilled trades, language training, and deployment coordination under Recruiting Licence (RL-711).",

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 
 export const metadata: Metadata = {
+  ...pageSeo("/industries/"),
   title: "Industries We Serve | Sanjana International - Skilled & Technical Manpower",
   description:
     "Supplying vetted Bangladeshi workers across key global industries: manufacturing, construction, nursing care, agriculture, hospitality, automotive, food processing and IT under Recruiting Licence (RL-711).",

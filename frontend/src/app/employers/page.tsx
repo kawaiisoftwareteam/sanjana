@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 import HiringRequestForm from "./HiringRequestForm";
 
 export const metadata: Metadata = {
+  ...pageSeo("/employers/"),
   title: "Hire Skilled Bangladeshi Workers | Sanjana International - Recruiting Licence (RL-711)",
   description:
     "Your international recruitment partner in Bangladesh. Sourcing, technical trade testing, Japanese training, medical checks and deployment coordination for global employers under Recruiting Licence (RL-711) and OTIT BGD000036.",

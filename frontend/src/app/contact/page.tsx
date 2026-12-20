@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import SubPageShell from "@/components/SubPageShell";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
+  ...pageSeo("/contact/"),
   title: "Contact Us | Sanjana International",
   description:
     "Get in touch with Sanjana International — head office in Dhaka, Bangladesh and Japan office in Shibuya, Tokyo. Call, email or send us a message.",

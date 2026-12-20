@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 
 export const metadata: Metadata = {
+  ...pageSeo("/japan/"),
   title: "Japan Recruitment | Sanjana International - Bangladesh to Japan Workforce",
   description:
     "Connecting skilled Bangladeshi workers with Japanese employers. Specified Skilled Worker (SSW), Technical Intern Training (TITP), and IT & engineering specialists under Recruiting Licence (RL-711) and OTIT BGD000036.",

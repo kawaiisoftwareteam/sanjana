@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SubPageShell from "@/components/SubPageShell";
 import { jobs } from "@/data/jobs";
+import { pageSeo, SITE_URL } from "@/lib/seo";
 import ApplyForm from "./ApplyForm";
 
 const GENERAL_ID = "general";
@@ -15,7 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const job = jobs.find((j) => j.id === id);
   return {
+    ...pageSeo(`/jobs/apply/${id}/`),
     title: `${job ? `Apply: ${job.title}` : "Register Your Profile"} | Sanjana International`,
+    description: job
+      ? `${job.title} - ${job.city}, ${job.country}. ${job.visa}. ${job.openings} openings. Apply online with Sanjana International (RL-711, OTIT BGD000036).`
+      : "Register your profile with Sanjana International (RL-711, OTIT BGD000036) for current and upcoming overseas job openings in Japan.",
   };
 }
 
@@ -24,8 +29,42 @@ export default async function ApplyPage({ params }: { params: Promise<{ id: stri
   const job = jobs.find((j) => j.id === id);
   if (!job && id !== GENERAL_ID) notFound();
 
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Jobs", item: `${SITE_URL}/jobs/` },
+        { "@type": "ListItem", position: 3, name: job?.title ?? "Register Your Profile", item: `${SITE_URL}/jobs/apply/${id}/` },
+      ],
+    },
+    ...(job
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "JobPosting",
+            title: job.title,
+            description: [job.title, `Visa: ${job.visa}`, `Language: ${job.language}`, `Experience: ${job.experience}`, ...job.benefits, `Requirements: ${job.requirements.join("; ")}`].join("\n"),
+            datePosted: job.posted,
+            employmentType: "FULL_TIME",
+            totalJobOpenings: job.openings,
+            directApply: true,
+            identifier: { "@type": "PropertyValue", name: "Sanjana International", value: job.id },
+            hiringOrganization: { "@type": "Organization", name: "M/S Sanjana International", sameAs: SITE_URL, logo: `${SITE_URL}/logo/logo.webp` },
+            jobLocation: {
+              "@type": "Place",
+              address: { "@type": "PostalAddress", addressLocality: job.city, addressCountry: "JP" },
+            },
+            applicantLocationRequirements: { "@type": "Country", name: "Bangladesh" },
+          },
+        ]
+      : []),
+  ];
+
   return (
     <SubPageShell active="/jobs">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-14 font-['Inter',sans-serif]">
         <Link href="/jobs" className="text-[14.5px] font-semibold text-[#cc0a2f] hover:underline">
           ← Back to all jobs

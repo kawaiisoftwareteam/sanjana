@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 import CandidateRegisterForm from "./CandidateRegisterForm";
 
 export const metadata: Metadata = {
+  ...pageSeo("/candidates/"),
   title: "For Candidates | Sanjana International - Build Your Global Career",
   description:
     "Explore legitimate overseas career opportunities in Japan and global markets. Candidate registration, 7-step employment journey, and ethical support under Recruiting Licence (RL-711).",

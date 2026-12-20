@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 
 export const metadata: Metadata = {
+  ...pageSeo("/japan/titp/"),
   title: "Technical Intern Training Program (TITP) Japan | Sanjana International",
   description:
     "Japan Technical Intern Training Program (TITP) recruitment and 2027 Employment for Skill Development (ESD) transition guidance. Approved sending organization BGD000036 under Recruiting Licence (RL-711).",

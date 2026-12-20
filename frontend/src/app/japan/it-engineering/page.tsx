@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 
 export const metadata: Metadata = {
+  ...pageSeo("/japan/it-engineering/"),
   title: "IT & Engineering Recruitment Japan | Sanjana International",
   description:
     "Connecting Japanese businesses with Bangladesh's technical talent: software developers, cloud engineers, civil, mechanical, and electrical engineers with Japanese language preparation under Recruiting Licence (RL-711).",

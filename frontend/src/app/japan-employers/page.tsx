@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
 import EmployerInquiryForm from "./EmployerInquiryForm";
 
 export const metadata: Metadata = {
+  ...pageSeo("/japan-employers/"),
   title: "For Japanese Employers | Sanjana International - OTIT BGD000036 & RL-711",
   description:
     "Dedicated recruitment solutions for Japanese companies, supervising organizations (監理団体), and Registered Support Organizations (登録支援機関). Hire pre-trained Bangladeshi SSW, TITP, and IT/Engineering talent.",
