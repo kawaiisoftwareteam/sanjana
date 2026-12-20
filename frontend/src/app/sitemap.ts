@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/industries",
     "/training",
     "/ethical-recruitment",
+    "/sending-organization-bangladesh",
     "/japan",
     "/japan/ssw",
     "/japan/titp",

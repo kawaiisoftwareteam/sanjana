@@ -81,6 +81,11 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/sending-organization-bangladesh" className="hover:text-white transition-colors">
+                  Sending Organization in Bangladesh
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
                   Contact &amp; Offices
                 </Link>
