@@ -17,7 +17,7 @@ export const japanProgramLinks: NavDropdownLink[] = [
   {
     label: "Specified Skilled Worker (SSW)",
     href: "/japan/ssw",
-    description: "SSW (i) & SSW (ii) across 16+ industrial fields",
+    description: "SSW (i) & SSW (ii) across 19 industrial fields",
   },
   {
     label: "Technical Intern Training (TITP)",
@@ -178,7 +178,7 @@ export default function SiteHeader({ activeHref }: SiteHeaderProps) {
             </span>
             <span className="text-white/40 hidden xl:inline">|</span>
             <span className="text-white/80">
-              <span className="hidden 2xl:inline">OTIT Approved Sending Organization: </span>
+              <span className="hidden 2xl:inline">OTIT Sending Organization: </span>
               <span className="2xl:hidden">OTIT: </span>
               <strong className="text-white">BGD000036</strong>
             </span>

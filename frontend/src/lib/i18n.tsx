@@ -34,7 +34,7 @@ const EN_TO_JP: Record<string, string> = {
   "Japan Overview": "日本プログラム概要",
   "Bangladesh–Japan workforce mobility gateway": "バングラデシュ・日本 人材移動ゲートウェイ",
   "Specified Skilled Worker (SSW)": "特定技能（SSW）",
-  "SSW (i) & SSW (ii) across 16+ industrial fields": "16以上の産業分野における特定技能1号・2号",
+  "SSW (i) & SSW (ii) across 19 industrial fields": "19の産業分野における特定技能1号・2号",
   "Technical Intern Training (TITP)": "技能実習制度（TITP）",
   "Skills training & 2027 ESD transition framework": "技能実習と2027年育成就労制度への移行",
   "IT & Engineering Talent": "IT・エンジニア人材",

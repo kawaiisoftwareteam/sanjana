@@ -23,7 +23,7 @@ export default function SiteFooter() {
               </span>
             </div>
             <p className="text-sm text-[#bec1c7] mt-1 max-w-[800px]">
-              With over 16 years of management expertise, government-recognized recruitment credentials (Recruiting Licence RL-711), and a specialized focus on Bangladesh–Japan workforce mobility, we provide ethical, high-quality recruitment solutions.
+              With over 25 years of management expertise, government-recognized recruitment credentials (Recruiting Licence RL-711, MoEWOE), and OTIT listing (BGD000036), we provide ethical, high-quality recruitment solutions for Bangladesh–Japan workforce mobility.
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0">

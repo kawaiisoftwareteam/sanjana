@@ -15,11 +15,11 @@ export const metadata: Metadata = {
 const faqsEn = [
   {
     q: "What is a sending organization in Bangladesh?",
-    a: "A sending organization is an agency that is officially authorised to recruit, train and send workers abroad. For Japan's TITP and SSW programs, Bangladeshi agencies must hold a Bangladesh Government Recruiting Licence (RL number) and be approved by Japan's Organization for Technical Intern Training (OTIT).",
+    a: "A sending organization is an agency authorised to recruit, prepare and send workers abroad. To send technical interns to Japan, a Bangladeshi agency needs a government Recruiting Licence (RL) and approval from the Ministry of Expatriates' Welfare and Overseas Employment (MoEWOE). Japan's Organization for Technical Intern Training (OTIT) publishes the list of approved agencies.",
   },
   {
     q: "Is Sanjana International an approved sending organization?",
-    a: "Yes. M/S Sanjana International holds Bangladesh Government Recruiting Licence RL-711 and is an OTIT-approved sending organization under ID BGD000036.",
+    a: "Yes. M/S Sanjana International holds Bangladesh Government Recruiting Licence RL-711 (approved by MoEWOE) and is listed by OTIT under ID BGD000036 on both OTIT's 6 October 2026 Bangladesh list and the tentative ESD list.",
   },
   {
     q: "How can I verify a sending organization before paying anything?",
@@ -38,11 +38,11 @@ const faqsEn = [
 const faqsBn = [
   {
     q: "বাংলাদেশে সেন্ডিং অর্গানাইজেশন কী?",
-    a: "সেন্ডিং অর্গানাইজেশন হলো সরকারিভাবে অনুমোদিত একটি প্রতিষ্ঠান, যারা বিদেশে কর্মী নির্বাচন, প্রশিক্ষণ ও প্রেরণ করে। জাপানের TITP ও SSW প্রোগ্রামের জন্য বাংলাদেশি এজেন্সির বাংলাদেশ সরকারের রিক্রুটিং লাইসেন্স (RL নম্বর) এবং জাপানের OTIT-এর অনুমোদন থাকতে হয়।",
+    a: "সেন্ডিং অর্গানাইজেশন হলো সরকারিভাবে অনুমোদিত একটি প্রতিষ্ঠান, যারা বিদেশে কর্মী নির্বাচন, প্রশিক্ষণ ও প্রেরণ করে। জাপানের TITP প্রোগ্রামের জন্য বাংলাদেশি এজেন্সির বাংলাদেশ সরকারের রিক্রুটিং লাইসেন্স (RL নম্বর) ও প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয়ের (MoEWOE) অনুমোদন থাকতে হয়, এবং জাপানের OTIT অনুমোদিত সংস্থার তালিকা প্রকাশ করে।",
   },
   {
     q: "সানজানা ইন্টারন্যাশনাল কি অনুমোদিত সেন্ডিং অর্গানাইজেশন?",
-    a: "হ্যাঁ। এম/এস সানজানা ইন্টারন্যাশনালের রিক্রুটিং লাইসেন্স RL-711 এবং OTIT অনুমোদিত সেন্ডিং অর্গানাইজেশন আইডি BGD000036।",
+    a: "হ্যাঁ। এম/এস সানজানা ইন্টারন্যাশনাল প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয় (MoEWOE) থেকে অনুমোদিত (রিক্রুটিং লাইসেন্স RL-711) এবং জাপানের OTIT-এর তালিকায় আইডি BGD000036-এর অধীনে অন্তর্ভুক্ত।",
   },
   {
     q: "টাকা দেওয়ার আগে একটি এজেন্সি আসল কি না কীভাবে যাচাই করব?",
@@ -126,14 +126,32 @@ export default function SendingOrganizationPage() {
         <section lang="en">
           <h2 className="font-bold text-[#171b1c] text-[28px] sm:text-[34px]">What is a sending organization in Bangladesh?</h2>
           <p className="mt-4 text-[17px] leading-relaxed">
-            A <strong>sending organization</strong> is an agency officially authorised to recruit, train and send workers abroad. For
-            Japan&apos;s Technical Intern Training Program (TITP) and Specified Skilled Worker (SSW) program, a Bangladeshi agency needs both a
-            Bangladesh Government <strong>Recruiting Licence (RL)</strong> and approval from Japan&apos;s{" "}
-            <strong>Organization for Technical Intern Training (OTIT)</strong>.
+            A <strong>sending organization</strong> is an agency authorised to recruit, prepare and send workers abroad. To send technical interns to
+            Japan, a Bangladeshi agency needs a government <strong>Recruiting Licence (RL)</strong> and approval from Bangladesh&apos;s{" "}
+            <strong>Ministry of Expatriates&apos; Welfare and Overseas Employment (MoEWOE)</strong>. Japan&apos;s{" "}
+            <strong>Organization for Technical Intern Training (OTIT)</strong> publishes the official list of approved agencies.
           </p>
           <p className="mt-4 text-[17px] leading-relaxed">
-            <strong>M/S Sanjana International</strong> is a government-licensed sending organization in Dhaka, Bangladesh: Recruiting Licence{" "}
-            <strong>RL-711</strong>, OTIT-approved ID <strong>BGD000036</strong>, with offices in Dhaka and Tokyo.
+            <strong>M/S Sanjana International</strong> holds Recruiting Licence <strong>RL-711</strong> and is listed by OTIT under ID{" "}
+            <strong>BGD000036</strong> on OTIT&apos;s{" "}
+            <a
+              className="text-[#cc0a2f] underline"
+              href="https://www.otit.go.jp/upload/docs/261006_BGD.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              6 October 2026 Bangladesh list (PDF)
+            </a>{" "}
+            and on OTIT&apos;s{" "}
+            <a
+              className="text-[#cc0a2f] underline"
+              href="https://www.otit.go.jp/upload/docs/261006_BGD_ESD_ZANTEI.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              tentative ESD list (PDF)
+            </a>{" "}
+            for the new Employment for Skill Development program starting 1 April 2027.
           </p>
 
           <h2 className="font-bold text-[#171b1c] text-[26px] sm:text-[30px] mt-12">How to verify a sending organization</h2>
@@ -180,18 +198,37 @@ export default function SendingOrganizationPage() {
           <h2 className="font-bold text-[#171b1c] text-[28px] sm:text-[34px]">বাংলাদেশে সেন্ডিং অর্গানাইজেশন কী?</h2>
           <p className="mt-4 text-[17px] leading-relaxed">
             <strong>সেন্ডিং অর্গানাইজেশন</strong> হলো সরকারিভাবে অনুমোদিত প্রতিষ্ঠান, যারা বিদেশে কর্মী নির্বাচন, প্রশিক্ষণ ও প্রেরণ করে।
-            জাপানের TITP ও SSW প্রোগ্রামের জন্য বাংলাদেশি এজেন্সির বাংলাদেশ সরকারের <strong>রিক্রুটিং লাইসেন্স (RL)</strong> এবং
-            জাপানের <strong>OTIT</strong>-এর অনুমোদন লাগে।
+            জাপানের TITP ও ESD প্রোগ্রামের জন্য বাংলাদেশি এজেন্সির বাংলাদেশ সরকারের <strong>রিক্রুটিং লাইসেন্স (RL)</strong> এবং
+            প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয় (<strong>MoEWOE</strong>)-এর অনুমোদন লাগে; জাপানের{" "}
+            <strong>OTIT</strong> অনুমোদিত সংস্থার তালিকা প্রকাশ করে।
           </p>
           <p className="mt-4 text-[17px] leading-relaxed">
             <strong>এম/এস সানজানা ইন্টারন্যাশনাল</strong> ঢাকা-ভিত্তিক সরকারি লাইসেন্সপ্রাপ্ত সেন্ডিং অর্গানাইজেশন। রিক্রুটিং লাইসেন্স{" "}
-            <strong>RL-711</strong>, OTIT অনুমোদিত আইডি <strong>BGD000036</strong>। ঢাকা ও টোকিওতে আমাদের অফিস আছে।
+            <strong>RL-711</strong> (MoEWOE অনুমোদিত) এবং OTIT-এর তালিকায় আইডি <strong>BGD000036</strong> (
+            <a
+              className="text-[#cc0a2f] underline"
+              href="https://www.otit.go.jp/upload/docs/261006_BGD.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              OTIT বাংলাদেশ তালিকা PDF
+            </a>{" "}
+            এবং ১ এপ্রিল ২০২৭ থেকে শুরু হওয়া{" "}
+            <a
+              className="text-[#cc0a2f] underline"
+              href="https://www.otit.go.jp/upload/docs/261006_BGD_ESD_ZANTEI.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ESD প্রাথমিক তালিকা PDF
+            </a>
+            )। ঢাকা ও টোকিওতে আমাদের অফিস আছে।
           </p>
 
           <h2 className="font-bold text-[#171b1c] text-[26px] sm:text-[30px] mt-12">সেন্ডিং অর্গানাইজেশন কীভাবে যাচাই করবেন</h2>
           <ol className="list-decimal pl-6 mt-4 space-y-2 text-[17px] leading-relaxed">
             <li>এজেন্সির <strong>RL নম্বর</strong> চেয়ে BMET-এর লাইসেন্সপ্রাপ্ত রিক্রুটিং এজেন্সির তালিকায় মিলিয়ে নিন।</li>
-            <li><strong>OTIT আইডি</strong> চেয়ে OTIT-এর অনুমোদিত বাংলাদেশি সেন্ডিং অর্গানাইজেশনের তালিকায় মিলিয়ে নিন।</li>
+            <li><strong>OTIT আইডি</strong> চেয়ে OTIT-এর প্রকাশিত বাংলাদেশি সেন্ডিং অর্গানাইজেশনের তালিকায় মিলিয়ে নিন।</li>
             <li>লিখিত চুক্তি ও অফিসিয়াল রসিদ নিন। যারা দিতে চায় না, তাদের টাকা দেবেন না।</li>
           </ol>
 

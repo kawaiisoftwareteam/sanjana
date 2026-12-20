@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   ...pageSeo("/japan/ssw/"),
   title: "Specified Skilled Worker (SSW) Japan | Sanjana International",
   description:
-    "Japan Specified Skilled Worker (SSW) recruitment from Bangladesh. SSW (i) and SSW (ii) across 16+ designated industrial sectors with Japanese language and skills test preparation under Recruiting Licence (RL-711).",
+    "Japan Specified Skilled Worker (SSW) recruitment from Bangladesh. SSW (i) and SSW (ii) across 19 designated industrial fields with Japanese language and skills test preparation under Recruiting Licence (RL-711).",
 };
 
 const sswSectors = [
@@ -58,7 +58,7 @@ export default function SSWPage() {
             Japan Specified Skilled Worker (SSW) Recruitment from Bangladesh
           </h1>
           <p className="mt-5 text-white/80 text-base sm:text-xl max-w-[850px] leading-relaxed">
-            Your legitimate pathway to skilled employment opportunities across 16+ designated industrial sectors in Japan. Combining trade skill evaluations with accepted Japanese language certifications.
+            Your legitimate pathway to skilled employment opportunities across 19 designated industrial fields in Japan. Combining trade skill evaluations with accepted Japanese language certifications.
           </p>
           <div className="flex flex-wrap gap-4 justify-center mt-8">
             <Link
@@ -187,7 +187,7 @@ export default function SSWPage() {
               SSW Employment Fields
             </h2>
             <p className="text-[#686868] text-base sm:text-lg mt-2">
-              Japan has expanded the SSW framework across 16 designated industrial fields to resolve workforce shortages with qualified global talent.
+              Japan has expanded the SSW framework across 19 designated industrial fields to resolve workforce shortages with qualified global talent.
             </p>
           </div>
 

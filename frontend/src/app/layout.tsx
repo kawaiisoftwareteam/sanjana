@@ -79,7 +79,12 @@ export default function RootLayout({
                 "@id": "https://sanjanahr.com/#organization",
                 identifier: [
                   { "@type": "PropertyValue", name: "Recruiting Licence", value: "RL-711" },
-                  { "@type": "PropertyValue", name: "OTIT Sending Organization ID", value: "BGD000036" },
+                  {
+                    "@type": "PropertyValue",
+                    name: "OTIT Sending Organization ID",
+                    value: "BGD000036",
+                    url: "https://www.otit.go.jp/upload/docs/261006_BGD.pdf",
+                  },
                 ],
                 knowsAbout: ["Specified Skilled Worker (SSW) Japan", "Technical Intern Training Program (TITP)", "Overseas recruitment from Bangladesh", "Japanese language training (JLPT/JFT)"],
                 contactPoint: [
@@ -92,7 +97,7 @@ export default function RootLayout({
                 email: "info@sanjanahr.com",
                 telephone: "+8801901850573",
                 description:
-                  "OTIT-approved Sending Organization in Bangladesh (BGD000036, Recruiting Licence RL-711) and international staffing & recruiting agency connecting skilled workers to Japan and global employers.",
+                  "MoEWOE-approved Sending Organization in Bangladesh (Recruiting Licence RL-711, OTIT BGD000036) and international staffing & recruiting agency connecting skilled workers to Japan and global employers.",
                 areaServed: ["JP", "BD", "Worldwide"],
                 address: [
                   {
@@ -119,36 +124,6 @@ export default function RootLayout({
                 name: "Sanjana International",
                 inLanguage: ["en", "ja"],
                 publisher: { "@id": "https://sanjanahr.com/#organization" },
-              },
-              {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                mainEntity: [
-                  {
-                    "@type": "Question",
-                    name: "Is Sanjana International an OTIT-approved Sending Organization in Bangladesh?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: "Yes. M/S Sanjana International operates under Bangladesh Government Recruiting Licence RL-711 and is an official OTIT-approved Sending Organization (BGD000036) for Japan SSW and TITP programs.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "What staffing and recruiting services does Sanjana International provide?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: "As a full-service international staffing and recruiting agency, we provide candidate sourcing, technical trade testing, Japanese language training (JLPT/JFT), medical coordination, COE/visa documentation, and ethical overseas deployment.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Which industries can Japanese and global employers hire for?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: "Employers can recruit pre-screened Bangladeshi professionals in Construction, Nursing Care, Manufacturing, Agriculture, Food Processing, Automobile Maintenance, Building Cleaning, Hospitality, and IT & Engineering.",
-                    },
-                  },
-                ],
               },
             ]),
           }}

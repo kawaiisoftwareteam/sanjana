@@ -109,7 +109,25 @@ export default function TITPPage() {
             </p>
             <div className="bg-[#f8f9fa] border-l-4 border-[#c1262e] p-5 rounded-r-xl">
               <p className="font-semibold text-[#171b1c] text-base">
-                Sanjana International is officially listed in Japan&apos;s OTIT approved sending-organization records under code <strong>BGD000036</strong> and operates under Bangladesh <strong>Recruiting Licence (RL-711)</strong>.
+                Sanjana International is approved by Bangladesh&apos;s MoEWOE under <strong>Recruiting Licence (RL-711)</strong> and listed by Japan&apos;s OTIT under code <strong>BGD000036</strong> (on both the{" "}
+                <a
+                  className="text-[#c1262e] underline"
+                  href="https://www.otit.go.jp/upload/docs/261006_BGD.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  TITP list
+                </a>{" "}
+                and{" "}
+                <a
+                  className="text-[#c1262e] underline"
+                  href="https://www.otit.go.jp/upload/docs/261006_BGD_ESD_ZANTEI.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  tentative ESD list
+                </a>
+                ).
               </p>
             </div>
           </div>
@@ -154,7 +172,19 @@ export default function TITPPage() {
               An Important Program Transition: Employment for Skill Development (ESD)
             </h2>
             <p className="text-[#555] text-base sm:text-lg leading-relaxed">
-              Japan has officially legislated a new <strong>Employment for Skill Development (育成就労制度 / ESD)</strong> system intended to replace the TITP framework, with implementation scheduled for <strong>2027</strong>.
+              Japan&apos;s Technical Intern Training Program (TITP) will be replaced by{" "}
+              <strong>Employment for Skill Development (育成就労制度 / ESD)</strong> starting <strong>1 April 2027</strong>.
+              Bangladesh and Japan signed the bilateral cooperation agreement in October 2026, and M/S Sanjana International
+              (RL-711) is listed under <strong>BGD000036</strong> on{" "}
+              <a
+                className="text-[#c1262e] underline font-semibold"
+                href="https://www.otit.go.jp/upload/docs/261006_BGD_ESD_ZANTEI.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                OTIT&apos;s tentative ESD sending-organization list (PDF)
+              </a>{" "}
+              under BGD000036.
             </p>
           </div>
 
