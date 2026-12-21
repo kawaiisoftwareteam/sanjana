@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
+import FaqSection from "@/components/FaqSection";
 
 export const metadata: Metadata = {
   ...pageSeo("/japan/titp/"),
@@ -52,6 +53,14 @@ const preparationPriorities = [
     desc: "Clear understanding of the technical intern training contract, standard working hours, overtime compensation, health insurance, and legal rights.",
     icon: "⚖️",
   },
+];
+
+const faqs = [
+  { q: "What is the Technical Intern Training Program (TITP)?", a: "TITP is a bilateral framework through which eligible foreign nationals acquire occupational skills through supervised training and practical work experience in Japan." },
+  { q: "Is TITP being replaced?", a: "Yes. Japan has legislated the Employment for Skill Development (ESD) system to replace TITP, with implementation scheduled for 2027. Transition provisions must be checked for each new recruitment case." },
+  { q: "How is ESD connected to SSW?", a: "ESD is designed to develop workers over 3 years so that they can move to Specified Skilled Worker (SSW No. 1) status." },
+  { q: "Who is involved in a TITP placement?", a: "A sending organization in Bangladesh, a supervising organization (Kanri Dantai) in Japan, the host company, and government regulators including OTIT, Japan's Immigration Services Agency and BMET in Bangladesh." },
+  { q: "What is Sanjana International's role in TITP?", a: "Sanjana International is the sending organization (OTIT code BGD000036, Recruiting Licence RL-711). It handles candidate sourcing, screening, language training and COE filing." },
 ];
 
 export default function TITPPage() {
@@ -277,6 +286,8 @@ export default function TITPPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection title="TITP: Frequently Asked Questions" items={faqs} />
     </SubPageShell>
   );
 }

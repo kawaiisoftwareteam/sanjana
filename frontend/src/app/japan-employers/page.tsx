@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
+import FaqSection from "@/components/FaqSection";
 import EmployerInquiryForm from "./EmployerInquiryForm";
 
 export const metadata: Metadata = {
@@ -39,7 +40,7 @@ const advantages = [
   },
   {
     badge: "06 · Fast Turnaround",
-    title: "Curated Shortlists in 7–10 Days",
+    title: "Quick Candidate Shortlists",
     desc: "Immediate access to pre-screened, medical-checked candidates ready for online or in-person Dhaka interviews.",
   },
 ];
@@ -70,6 +71,14 @@ const steps = [
   { n: "02", title: "Candidate Shortlisting", text: "We screen our N4/N3 and trade-tested database to present qualified bilingual profiles." },
   { n: "03", title: "Interviews & Trade Tests", text: "Conduct online interviews or visit Dhaka for practical workshop evaluations." },
   { n: "04", title: "COE, Visa & Deployment", text: "We coordinate medicals, BMET clearances, pre-departure orientation, and flight arrival." },
+];
+
+const faqs = [
+  { q: "How can a Japanese company hire workers from Bangladesh?", a: "Submit a manpower request with your industry, headcount, salary package and joining schedule. We shortlist candidates, arrange interviews and trade tests, then coordinate COE, visa and deployment." },
+  { q: "Which visa programs do you support?", a: "Specified Skilled Worker (Type-1 and Type-2), Technical Intern Training and the ESD framework, and IT, CAD and engineering professionals." },
+  { q: "Can we interview candidates from Japan?", a: "Yes. Interviews can be conducted online, or you can visit Dhaka for practical workshop evaluations." },
+  { q: "How fast can we receive a candidate shortlist?", a: "We prepare a shortlist as soon as possible and will let you know as soon as it is ready." },
+  { q: "Do you have an office in Japan?", a: "Yes. Our Tokyo coordination office in Shibuya supports COE coordination and post-arrival follow-up. Telephone: 03-6910-5465." },
 ];
 
 export default function JapaneseEmployersPage() {
@@ -268,6 +277,8 @@ export default function JapaneseEmployersPage() {
           <EmployerInquiryForm />
         </div>
       </section>
+
+      <FaqSection title="Japanese Employers: Frequently Asked Questions" items={faqs} />
     </SubPageShell>
   );
 }

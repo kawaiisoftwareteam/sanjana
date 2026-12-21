@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import SubPageShell from "@/components/SubPageShell";
+import FaqSection from "@/components/FaqSection";
 
 export const metadata: Metadata = {
   ...pageSeo("/japan/ssw/"),
@@ -38,6 +39,14 @@ const supportSteps = [
   { title: "Employment Contract", desc: "Clear review and execution of standard Japanese employment contracts matching local wages." },
   { title: "Immigration & COE", desc: "Preparation and submission of documentation for the Certificate of Eligibility (COE)." },
   { title: "Pre-Departure Briefing", desc: "Comprehensive orientation on workplace culture, living conditions, and destination rules." },
+];
+
+const faqs = [
+  { q: "What is the Specified Skilled Worker (SSW) visa?", a: "Specified Skilled Worker is a status of residence established by the Japanese government to accept foreign workers with practical occupational skills. It has two categories: SSW (i) and SSW (ii)." },
+  { q: "What do I need to apply for SSW (i) from Bangladesh?", a: "You need to pass the designated industry skills evaluation examination and a Japanese language test (JFT-Basic A2 or JLPT N4 or higher, or the nursing care Japanese test for Kaigo), and hold a full-time employment contract with a Japanese company." },
+  { q: "How long can I stay in Japan on SSW?", a: "SSW (i) allows a total stay of up to 5 years. SSW (ii) has no 5-year cap and can be renewed as long as employment criteria are met." },
+  { q: "Can I bring my family to Japan?", a: "Under SSW (ii), spouses and children are eligible for dependent visas." },
+  { q: "How does Sanjana International help SSW candidates?", a: "We support registration, eligibility screening, skills test preparation, Japanese language training, employer interviews, the employment contract, the Certificate of Eligibility (COE) and a pre-departure briefing, under Recruiting Licence RL-711." },
 ];
 
 export default function SSWPage() {
@@ -285,6 +294,8 @@ export default function SSWPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection title="SSW: Frequently Asked Questions" items={faqs} />
     </SubPageShell>
   );
 }
