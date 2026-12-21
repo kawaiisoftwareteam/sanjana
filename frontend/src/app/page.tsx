@@ -132,7 +132,7 @@ const whyChooseItems = [
       "Sanjana International operates under Bangladesh Recruiting Licence (RL-711). We are committed to conducting recruitment activities in strict accordance with applicable government requirements and ethical international standards.",
   },
   {
-    title: "2. More Than 16 Years of Management Expertise",
+    title: "2. More Than 25 Years of Management Expertise",
     description:
       "Our management experience supports a professional approach to international recruitment, employer coordination, and workforce development across diverse industrial fields.",
   },
@@ -161,7 +161,7 @@ const whyChooseItems = [
 const faqs = [
   {
     q: "What is Sanjana International's recruitment licence number?",
-    a: "Sanjana International is officially licensed by the Ministry of Expatriates' Welfare and Overseas Employment, Government of Bangladesh under Recruiting Licence (RL-711). We are also listed in Japan's OTIT approved sending-organization records under BGD000036.",
+    a: "Sanjana International is officially licensed and approved by the Ministry of Expatriates' Welfare and Overseas Employment (MoEWOE), Government of Bangladesh under Recruiting Licence (RL-711), and is listed by Japan's OTIT under ID BGD000036.",
   },
   {
     q: "How do I apply for the Specified Skilled Worker (SSW) program in Japan?",
@@ -177,7 +177,7 @@ const faqs = [
   },
   {
     q: "What is the status of the TITP transition to the new ESD system in Japan?",
-    a: "Japan has legislated a new Employment for Skill Development (ESD / 育成就労) system scheduled to replace the Technical Intern Training Program (TITP) by 2027. Sanjana International actively tracks these regulatory updates to ensure smooth, compliant pathways for employers and workers.",
+    a: "Japan's Technical Intern Training Program (TITP) will be replaced by Employment for Skill Development (ESD / 育成就労) starting 1 April 2027 under the October 2026 Bangladesh–Japan agreement. Sanjana International (RL-711) is listed on OTIT's tentative ESD sending-organization list under BGD000036.",
   },
   {
     q: "What is your commitment to ethical recruitment?",
@@ -589,7 +589,7 @@ export default function Home() {
         {/* Agency Introduction / About Preview */}
         <section id="about-us" className="w-full bg-[#fff5f5] py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-12">
           <div className="max-w-[1520px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            {/* Image + 16+ Years Badge */}
+            {/* Image + 25+ Years Badge */}
             <div className="relative pt-8 sm:pt-12 pl-4 sm:pl-10">
               <div className="relative rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0px_0px_12px_rgba(0,0,0,0.25)] aspect-[817/696] w-full">
                 <img
@@ -600,7 +600,7 @@ export default function Home() {
               </div>
               <div className="absolute top-0 left-0 bg-[#c1262e] text-white rounded-[16px] sm:rounded-[20px] px-6 py-5 sm:px-8 sm:py-7 shadow-xl flex flex-col items-center justify-center">
                 <span className="font-['Inter',sans-serif] font-bold text-[36px] sm:text-[52px] leading-none">
-                  16+
+                  25+
                 </span>
                 <span className="font-['Inter',sans-serif] font-semibold text-[16px] sm:text-[22px] text-center leading-tight mt-1">
                   Years
@@ -622,14 +622,14 @@ export default function Home() {
                 Sanjana International is a Bangladesh-based international recruitment agency dedicated to connecting qualified Bangladeshi professionals and skilled workers with employment opportunities across global markets.
               </p>
               <p className="text-[#737777] text-[15.5px] sm:text-[17px] leading-[1.6]">
-                With over 16 years of management expertise, government-recognized recruitment credentials (Recruiting Licence RL-711), and a specialized focus on Bangladesh–Japan workforce mobility, we provide comprehensive recruitment solutions designed around employer requirements, candidate capabilities, and ethical employment practices.
+                With over 25 years of management expertise, government-recognized recruitment credentials (Recruiting Licence RL-711), and a specialized focus on Bangladesh–Japan workforce mobility, we provide comprehensive recruitment solutions designed around employer requirements, candidate capabilities, and ethical employment practices.
               </p>
 
               <ul className="flex flex-col gap-3.5 py-2 w-full">
                 {[
-                  "Government Recruiting Licence (RL-711)",
-                  "Over 16 years of management & workforce placement experience",
-                  "OTIT approved sending-organization in Japan (BGD000036)",
+                  "Government Recruiting Licence (RL-711) approved by MoEWOE",
+                  "Over 25 years of management & workforce placement experience",
+                  "Listed by Japan's OTIT under BGD000036 (TITP & tentative ESD lists)",
                   "Dedicated Japan contact office in Shibuya, Tokyo",
                   "Structured candidate trade testing, language prep & medical verification",
                   "Ethical, zero-exploitation recruitment principles",
@@ -685,7 +685,7 @@ export default function Home() {
                     Bangladesh to Japan Recruitment
                   </h3>
                   <p className="text-[#686868] text-[15px] leading-relaxed">
-                    We support Japanese employers seeking qualified Bangladeshi workers through structured recruitment, sending-side formalities (OTIT approved), and workforce preparation pathways.
+                    We support Japanese employers seeking qualified Bangladeshi workers through structured recruitment, MoEWOE-approved sending-side formalities (OTIT BGD000036), and workforce preparation pathways.
                   </p>
                 </div>
                 <Link href="/japan" className="mt-6 text-[#c1262e] font-semibold text-sm inline-flex items-center gap-1">
@@ -704,7 +704,7 @@ export default function Home() {
                     Specified Skilled Worker (SSW)
                   </h3>
                   <p className="text-[#686868] text-[15px] leading-relaxed">
-                    Recruitment support for eligible candidates and Japanese employers under Japan&apos;s Specified Skilled Worker (SSW Type-1 &amp; Type-2) across 16+ designated industrial sectors.
+                    Recruitment support for eligible candidates and Japanese employers under Japan&apos;s Specified Skilled Worker (SSW Type-1 &amp; Type-2) across 19 designated industrial fields.
                   </p>
                 </div>
                 <Link href="/japan/ssw" className="mt-6 text-[#c1262e] font-semibold text-sm inline-flex items-center gap-1">
@@ -882,7 +882,7 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-8">
                   <div className="text-white">
-                    <p className="font-bold text-xl sm:text-2xl">BGD000036 · OTIT Approved</p>
+                    <p className="font-bold text-xl sm:text-2xl">BGD000036 · OTIT Listed</p>
                     <p className="text-white/80 text-sm mt-1">
                       Direct bilateral coordination through our Dhaka headquarters and Shibuya Tokyo office.
                     </p>
@@ -1007,7 +1007,7 @@ export default function Home() {
                     {[
                       "Requires passing industry skill exam + Japanese test (N4/JFT A2)",
                       "Up to 5 years total period of stay in Japan",
-                      "Eligible across 16+ industrial sectors",
+                      "Eligible across 19 designated industrial fields",
                       "Standard Japanese wages matching local counterparts",
                       "Pathway to transition to SSW (ii) upon advanced evaluation",
                     ].map((point, idx) => (
@@ -1081,7 +1081,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Testimonials */}
+        {/* Testimonials (commented out pending verified client attribution)
         <section className="w-full bg-[#fff5f5] py-16 sm:py-24 px-4 sm:px-6 lg:px-12">
           <div className="max-w-[1520px] mx-auto flex flex-col gap-10 items-center">
             <div className="flex flex-col gap-2 items-center text-center">
@@ -1135,6 +1135,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        */}
 
         {/* FAQ Section */}
         <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-12 bg-white">
@@ -1178,33 +1179,25 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-7 flex flex-col">
-              {faqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={idx} className="border-b border-black/10 py-5">
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="flex items-center justify-between gap-4 w-full text-left cursor-pointer group"
-                    >
-                      <span className="font-semibold text-[#022f34] group-hover:text-[#c1262e] transition-colors text-[17px] sm:text-[19px]">
-                        {faq.q}
-                      </span>
-                      <img
-                        alt=""
-                        className="size-6 shrink-0"
-                        src={isOpen ? imgMinus : imgPlus}
-                      />
-                    </button>
-                    {isOpen && (
-                      <p className="text-[#686868] text-[15px] sm:text-[16px] leading-relaxed mt-3">
-                        {faq.a}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
+              {faqs.map((faq, idx) => (
+                <details
+                  key={idx}
+                  open={idx === 0}
+                  className="group border-b border-black/10 py-5"
+                >
+                  <summary className="flex items-center justify-between gap-4 w-full text-left cursor-pointer list-none">
+                    <span className="font-semibold text-[#022f34] group-hover:text-[#c1262e] transition-colors text-[17px] sm:text-[19px]">
+                      {faq.q}
+                    </span>
+                    <span className="text-[#c1262e] text-2xl font-bold leading-none shrink-0 group-open:rotate-45 transition-transform">
+                      +
+                    </span>
+                  </summary>
+                  <p className="text-[#686868] text-[15px] sm:text-[16px] leading-relaxed mt-3">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -1291,7 +1284,7 @@ export default function Home() {
           <div className="max-w-[1520px] mx-auto space-y-10">
             <div className="max-w-[920px] space-y-3">
               <p className="text-[#cc0a2f] text-xs font-bold uppercase tracking-wider">
-                OTIT Approved Sending Organization · Global Staffing &amp; Recruiting Agency
+                MoEWOE Approved (RL-711) · OTIT Listed (BGD000036)
               </p>
               <h2 className="font-bold text-[#151719] text-[26px] sm:text-[36px] tracking-tight leading-[1.15]">
                 Trusted Sending Organization in Bangladesh (BD) for Japan &amp; Worldwide Recruitment

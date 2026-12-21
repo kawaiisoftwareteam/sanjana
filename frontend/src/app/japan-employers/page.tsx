@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 const advantages = [
   {
     badge: "01 · Compliance",
-    title: "OTIT Approved Sending Org (BGD000036)",
-    desc: "Government-licensed under Bangladesh Recruiting Licence RL-711 and officially registered with Japan's OTIT, ensuring zero-violation ethical recruitment.",
+    title: "MoEWOE Approved · OTIT Listed (BGD000036)",
+    desc: "Government-licensed under Bangladesh Recruiting Licence RL-711 (MoEWOE) and listed by Japan's OTIT under BGD000036 on both the Technical Intern and tentative ESD lists.",
   },
   {
     badge: "02 · Language",
@@ -131,7 +131,7 @@ export default function JapaneseEmployersPage() {
                 <p className="text-xs text-white/75">Management Expertise</p>
               </div>
               <div>
-                <p className="text-2xl font-bold">16+ Fields</p>
+                <p className="text-2xl font-bold">19 Fields</p>
                 <p className="text-xs text-white/75">SSW &amp; TITP Sectors</p>
               </div>
               <div>

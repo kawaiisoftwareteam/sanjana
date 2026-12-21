@@ -48,7 +48,7 @@ const programs = [
     title: "Specified Skilled Worker (SSW)",
     badge: "SSW (i) & SSW (ii)",
     summary:
-      "Employment pathway for foreign nationals with occupational skills and Japanese language ability across 16+ designated industrial sectors.",
+      "Employment pathway for foreign nationals with occupational skills and Japanese language ability across 19 designated industrial fields.",
     href: "/japan/ssw",
     features: [
       "SSW (i): Up to 5 years stay with standard local Japanese wages",

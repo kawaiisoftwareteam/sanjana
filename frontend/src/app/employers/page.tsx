@@ -88,7 +88,7 @@ const employerSteps = [
 const stats = [
   { value: "RL-711", label: "Recruiting Licence" },
   { value: "BGD000036", label: "OTIT Sending Org (Japan)" },
-  { value: "16+ Years", label: "Management Expertise" },
+  { value: "25+ Years", label: "Management Expertise" },
   { value: "100%", label: "Trade-Tested Candidates" },
 ];
 

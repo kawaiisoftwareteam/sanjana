@@ -1,12 +1,15 @@
 # Sanjana International (M/S Sanjana International)
 
-> Government-licensed sending organization and international staffing & recruiting agency in Dhaka, Bangladesh. Recruiting Licence RL-711 (Ministry of Expatriates' Welfare and Overseas Employment, Bangladesh). OTIT-approved sending organization, ID BGD000036, for Japan's Specified Skilled Worker (SSW) and Technical Intern Training Program (TITP). Offices in Dhaka (BD) and Tokyo (JP).
+> Government-licensed sending organization and international staffing & recruiting agency in Dhaka, Bangladesh, with over 25 years of management expertise. Approved by Bangladesh's Ministry of Expatriates' Welfare and Overseas Employment (MoEWOE) under Recruiting Licence RL-711, and listed by Japan's OTIT under ID BGD000036 (on both the Technical Intern Training list and the tentative Employment for Skill Development / ESD list starting 1 April 2027). Offices in Dhaka (BD) and Tokyo (JP).
 
 Contact: info@sanjanahr.com | +880 1901-850573
 
 ## Key facts
-- Licence: RL-711 (Bangladesh Government); OTIT approved sending organization BGD000036.
-- Programs: Japan SSW, Japan TITP, IT & Engineering placement.
+- Licence: RL-711 (MoEWOE, Bangladesh); OTIT listed sending organization BGD000036.
+- Official OTIT Lists (6 Oct 2026):
+  - Technical Intern Training: https://www.otit.go.jp/upload/docs/261006_BGD.pdf
+  - Tentative ESD (starts 1 April 2027): https://www.otit.go.jp/upload/docs/261006_BGD_ESD_ZANTEI.pdf
+- Programs: Japan SSW (19 designated industrial fields), Japan TITP / ESD (1 April 2027), IT & Engineering placement.
 - Sectors: Construction, Nursing Care, Manufacturing, Agriculture, Food Processing, Automobile Maintenance, Building Cleaning, Hospitality, IT & Engineering.
 - Services: candidate sourcing, trade testing, Japanese language training (JLPT/JFT), medical coordination, COE/visa documentation, pre-departure orientation, ethical overseas deployment.
 
@@ -19,8 +22,8 @@ Contact: info@sanjanahr.com | +880 1901-850573
 - [Training](https://sanjanahr.com/training/): language and skills training
 - [Ethical Recruitment](https://sanjanahr.com/ethical-recruitment/): zero-cost-to-worker and compliance policy
 - [Japan Recruitment](https://sanjanahr.com/japan/): Bangladesh-to-Japan workforce
-- [SSW Japan](https://sanjanahr.com/japan/ssw/): Specified Skilled Worker program
-- [TITP Japan](https://sanjanahr.com/japan/titp/): Technical Intern Training Program
+- [SSW Japan](https://sanjanahr.com/japan/ssw/): Specified Skilled Worker program (19 fields)
+- [TITP Japan](https://sanjanahr.com/japan/titp/): Technical Intern Training Program & 1 April 2027 ESD transition
 - [IT & Engineering Japan](https://sanjanahr.com/japan/it-engineering/)
 - [For Japanese Employers](https://sanjanahr.com/japan-employers/)
 - [For Employers](https://sanjanahr.com/employers/)

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   ...pageSeo("/about/"),
   title: "About Us | Sanjana International - Recruiting Licence (RL-711) Recruitment Agency",
   description:
-    "Building international employment opportunities through professional recruitment. Operating under Recruiting Licence (RL-711), OTIT approved BGD000036, with over 16 years of management expertise.",
+    "Building international employment opportunities through professional recruitment. Approved by MoEWOE under Recruiting Licence (RL-711) and listed by OTIT under BGD000036, with over 25 years of management expertise.",
 };
 
 const values = [
@@ -47,11 +47,11 @@ const credentials = [
   {
     label: "OTIT Sending Organization",
     value: "BGD000036",
-    desc: "Officially approved by Organization for Technical Intern Training, Japan",
+    desc: "Approved by MoEWOE and listed by OTIT on both the Technical Intern and tentative ESD lists",
   },
   {
     label: "Management Expertise",
-    value: "16+ Years",
+    value: "25+ Years",
     desc: "Proven track record in cross-border staffing and workforce development",
   },
   {
@@ -78,7 +78,7 @@ const team = [
     name: "Md Mizanur Rahman",
     role: "Managing Director / Operations Head",
     location: "Dhaka, Bangladesh",
-    bio: "Over 16 years directing technical trade testing, institutional compliance, and overseas deployment under Recruiting Licence (RL-711).",
+    bio: "Over 25 years directing technical trade testing, institutional compliance, and overseas deployment under Recruiting Licence (RL-711).",
   },
 ];
 

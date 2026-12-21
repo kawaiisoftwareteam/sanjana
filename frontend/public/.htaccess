@@ -1,4 +1,9 @@
 # LiteSpeed / Apache performance optimization for Sanjana HR static site
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://sanjanahr.com%{REQUEST_URI} [R=301,L]
+
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
