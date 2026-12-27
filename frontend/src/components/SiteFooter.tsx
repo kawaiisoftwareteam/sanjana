@@ -216,10 +216,10 @@ export default function SiteFooter() {
               <div className="border-l-2 border-white/30 pl-3 py-0.5 mt-1">
                 <p className="font-semibold text-white">Japan Coordination Office (Tokyo)</p>
                 <p className="text-[#a7a9ac] leading-relaxed">
-                  433 Soft Town Aoyama, 3-1-24 Jingumae, Shibuya-ku, Tokyo 150-0001
+                  ITO Daikanyama, 2-17-8 Ebisu-Nishi, Shibuya-ku, Tokyo 150-0021
                 </p>
                 <p className="text-xs text-[#8e9094] mt-0.5">
-                  〒150-0001 東京都渋谷区神宮前 3-1-24 ソフトタウン青山 433
+                  〒150-0021 東京都渋谷区恵比寿西2-17-8 ITO代官山
                 </p>
                 <p className="text-white/80 mt-1">
                   Tel: 03-6910-5465 · Cell: +81 90-5343-5325

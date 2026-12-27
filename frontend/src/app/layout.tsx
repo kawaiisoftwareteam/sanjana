@@ -109,9 +109,9 @@ export default function RootLayout({
                   },
                   {
                     "@type": "PostalAddress",
-                    streetAddress: "433 Soft Town Aoyama, 3-1-24 Jingumae, Shibuya-ku",
+                    streetAddress: "ITO Daikanyama, 2-17-8 Ebisu-Nishi, Shibuya-ku",
                     addressLocality: "Tokyo",
-                    postalCode: "150-0001",
+                    postalCode: "150-0021",
                     addressCountry: "JP",
                   },
                 ],

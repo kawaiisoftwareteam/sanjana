@@ -273,7 +273,7 @@ export default function JapanPage() {
               {[
                 "Licensed Bangladesh recruitment agency (Recruiting Licence RL-711)",
                 "Japan-related sending-organization registration (OTIT BGD000036)",
-                "Japan contact office: 433 Soft Town Aoyama, Jingumae, Shibuya-ku, Tokyo",
+                "Japan contact office: ITO Daikanyama, 2-17-8 Ebisu-Nishi, Shibuya-ku, Tokyo",
                 "Structured candidate trade testing & practical skill verification",
                 "Dedicated Japanese language teachers & cultural orientation curriculum",
                 "Complete COE and consular visa documentation assistance",

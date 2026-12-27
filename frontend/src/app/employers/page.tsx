@@ -107,7 +107,7 @@ const faqs = [
   },
   {
     q: "What is your Tokyo contact office address?",
-    a: "Our Japan office is located at 433 Soft Town Aoyama, 3-1-24 Jingumae, Shibuya-ku, Tokyo 150-0001. Direct telephone: 03-6910-5465.",
+    a: "Our Japan office is located at ITO Daikanyama, 2-17-8 Ebisu-Nishi, Shibuya-ku, Tokyo 150-0021. Direct telephone: 03-6910-5465.",
   },
 ];
 

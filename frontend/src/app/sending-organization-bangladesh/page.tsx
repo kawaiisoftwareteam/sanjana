@@ -31,7 +31,7 @@ const faqsEn = [
   },
   {
     q: "Where is Sanjana International located?",
-    a: "Dhaka office: Shatabdi Center, 292 Inner Circular Road, 6-G (6th Floor), Fakirapool, Dhaka 1000, Bangladesh. Tokyo office: 433 Soft Town Aoyama, 3-1-24 Jingumae, Shibuya-ku, Tokyo 150-0001, Japan.",
+    a: "Dhaka office: Shatabdi Center, 292 Inner Circular Road, 6-G (6th Floor), Fakirapool, Dhaka 1000, Bangladesh. Tokyo office: ITO Daikanyama, 2-17-8 Ebisu-Nishi, Shibuya-ku, Tokyo 150-0021, Japan.",
   },
 ];
 
@@ -54,7 +54,7 @@ const faqsBn = [
   },
   {
     q: "সানজানা ইন্টারন্যাশনালের অফিস কোথায়?",
-    a: "ঢাকা অফিস: শতাব্দী সেন্টার, ২৯২ ইনার সার্কুলার রোড, ৬-জি (৬ষ্ঠ তলা), ফকিরাপুল, ঢাকা ১০০০। টোকিও অফিস: 433 Soft Town Aoyama, 3-1-24 Jingumae, Shibuya-ku, Tokyo 150-0001।",
+    a: "ঢাকা অফিস: শতাব্দী সেন্টার, ২৯২ ইনার সার্কুলার রোড, ৬-জি (৬ষ্ঠ তলা), ফকিরাপুল, ঢাকা ১০০০। টোকিও অফিস: ITO Daikanyama, 2-17-8 Ebisu-Nishi, Shibuya-ku, Tokyo 150-0021।",
   },
 ];
 

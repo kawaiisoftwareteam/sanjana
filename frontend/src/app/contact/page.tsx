@@ -73,10 +73,10 @@ const offices = [
     flag: "🇯🇵",
     tag: "Japan Office",
     city: "Shibuya, Tokyo",
-    lines: ["Sanjana International Ltd.", "433 Soft Town Aoyama, 3-1-24 Jingumae", "Shibuya-ku, Tokyo 150-0001"],
-    jp: "〒150-0001 東京都渋谷区神宮前 3-1-24 ソフトタウン青山 433",
+    lines: ["Sanjana International Ltd.", "ITO Daikanyama, 2-17-8 Ebisu-Nishi", "Shibuya-ku, Tokyo 150-0021"],
+    jp: "〒150-0021 東京都渋谷区恵比寿西2-17-8 ITO代官山",
     contacts: [{ icon: "phone" as const, text: "03-6910-5465", href: "tel:+81369105465" }],
-    map: "3-1-24 Jingumae, Shibuya-ku, Tokyo 150-0001",
+    map: "ITO Daikanyama, 2-17-8 Ebisu-Nishi, Shibuya-ku, Tokyo 150-0021",
   },
 ];
 
