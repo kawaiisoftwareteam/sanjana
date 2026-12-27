@@ -33,7 +33,8 @@ export default function EmployerInquiryForm() {
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const payload = {
       company_name: String(fd.get("company_name") ?? "").trim(),
       contact_person: String(fd.get("contact_person") ?? "").trim(),
@@ -43,6 +44,9 @@ export default function EmployerInquiryForm() {
       workers_needed: String(fd.get("workers_needed") ?? "").trim(),
       visa_type: String(fd.get("visa_type") ?? "").trim(),
       data: {
+        age: String(fd.get("age") ?? "").trim(),
+        country_origin: String(fd.get("country_origin") ?? "Bangladesh").trim(),
+        sex: String(fd.get("sex") ?? "").trim(),
         prefecture: String(fd.get("prefecture") ?? "").trim(),
         japanese_level: String(fd.get("japanese_level") ?? "").trim(),
         target_timeline: String(fd.get("target_timeline") ?? "").trim(),
@@ -68,7 +72,7 @@ export default function EmployerInquiryForm() {
         },
         { isStandardMeta: true, gtmEvent: "employer_inquiry_submit" },
       );
-      e.currentTarget.reset();
+      form.reset();
     } catch {
       setStatus("failed");
     }
@@ -132,27 +136,59 @@ export default function EmployerInquiryForm() {
         <span>
           Industry Sector <span className="text-[#cc0a2f]">*</span>
         </span>
-        <select name="industry" required className={`${inputCls} cursor-pointer`}>
-          <option value="">Select industry…</option>
+        <input
+          name="industry"
+          list="industry-options"
+          required
+          placeholder="e.g. Construction, Nursing Care, Manufacturing..."
+          className={inputCls}
+        />
+        <datalist id="industry-options">
           {industries.map((ind) => (
-            <option key={ind} value={ind}>
-              {ind}
-            </option>
+            <option key={ind} value={ind} />
           ))}
-        </select>
+        </datalist>
       </label>
 
       <label className="flex flex-col gap-1.5 text-[14px] font-semibold text-[#151719]">
         <span>
           Visa Category <span className="text-[#cc0a2f]">*</span>
         </span>
-        <select name="visa_type" required className={`${inputCls} cursor-pointer`}>
-          <option value="">Select visa category…</option>
+        <input
+          name="visa_type"
+          list="visa-options"
+          required
+          placeholder="e.g. SSW Type-1, TITP, Engineer..."
+          className={inputCls}
+        />
+        <datalist id="visa-options">
           {visaTypes.map((v) => (
-            <option key={v} value={v}>
-              {v}
-            </option>
+            <option key={v} value={v} />
           ))}
+        </datalist>
+      </label>
+
+      <label className="flex flex-col gap-1.5 text-[14px] font-semibold text-[#151719]">
+        <span>Age</span>
+        <input name="age" placeholder="e.g. 20–35 years" className={inputCls} />
+      </label>
+
+      <label className="flex flex-col gap-1.5 text-[14px] font-semibold text-[#151719]">
+        <span>Country Origin</span>
+        <input
+          name="country_origin"
+          value="🇧🇩 Bangladesh"
+          readOnly
+          className={`${inputCls} bg-[#f8f9fb] text-[#151719] font-medium cursor-default`}
+        />
+      </label>
+
+      <label className="flex flex-col gap-1.5 text-[14px] font-semibold text-[#151719]">
+        <span>Sex</span>
+        <select name="sex" className={`${inputCls} cursor-pointer`}>
+          <option value="Any / Both">Any / Both</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
         </select>
       </label>
 

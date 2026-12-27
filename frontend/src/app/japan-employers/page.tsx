@@ -84,29 +84,28 @@ const faqs = [
 export default function JapaneseEmployersPage() {
   return (
     <SubPageShell active="/japan-employers">
-      {/* Full-bleed Hero (matching homepage hero style) */}
-      <section className="relative w-full min-h-[540px] sm:min-h-[600px] flex items-center overflow-hidden bg-[#0c2230] text-white">
+      {/* Full-bleed Hero (without dark background overlay) */}
+      <section className="relative w-full min-h-[540px] sm:min-h-[600px] flex items-center overflow-hidden text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/employers-confident.webp"
           alt="Japanese and Bangladeshi recruitment professionals in a modern office"
           className="absolute inset-0 size-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0c2230]/95 via-[#0c2230]/80 to-[#0c2230]/45" />
         <div className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-12 py-16 sm:py-24">
-          <div className="max-w-[740px] space-y-5">
+          <div className="max-w-[740px] space-y-5 [text-shadow:0_2px_12px_rgba(0,0,0,0.7)]">
             <div className="inline-flex flex-wrap items-center gap-2">
-              <span className="bg-[#cc0a2f] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              <span className="bg-[#cc0a2f] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
                 For Japanese Employers · 日本企業様向け
               </span>
-              <span className="bg-white/15 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full">
+              <span className="bg-black/45 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full">
                 OTIT: BGD000036 · RL-711
               </span>
             </div>
             <h1 className="text-[34px] sm:text-[50px] font-bold tracking-tight leading-[1.1]">
               Trusted Bangladeshi Talent for Your Workforce in Japan
             </h1>
-            <p className="text-white/85 text-[16px] sm:text-[18.5px] leading-relaxed">
+            <p className="text-white text-[16px] sm:text-[18.5px] leading-relaxed">
               We partner with Japanese employers, supervising organizations (監理団体), and Registered Support
               Organizations (登録支援機関) to supply disciplined, Japanese-speaking, and trade-tested professionals
               across SSW, TITP, and Engineering visas.
@@ -114,29 +113,29 @@ export default function JapaneseEmployersPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href="#employer-inquiry"
-                className="h-[50px] px-7 rounded-[12px] bg-[#cc0a2f] hover:bg-[#a60826] text-white font-bold text-[15.5px] inline-flex items-center justify-center transition-colors shadow-lg"
+                className="h-[50px] px-7 rounded-[12px] bg-[#cc0a2f] hover:bg-[#a60826] text-white font-bold text-[15.5px] inline-flex items-center justify-center transition-colors shadow-lg [text-shadow:none]"
               >
                 Request Candidates Now
               </a>
               <a
                 href="tel:+81369105465"
-                className="h-[50px] px-6 rounded-[12px] border border-white/30 bg-white/10 hover:bg-white/20 backdrop-blur-xs text-white font-semibold text-[15.5px] inline-flex items-center justify-center transition-colors"
+                className="h-[50px] px-6 rounded-[12px] border border-white/40 bg-black/35 hover:bg-black/50 backdrop-blur-xs text-white font-semibold text-[15.5px] inline-flex items-center justify-center transition-colors"
               >
                 Tokyo Office: 03-6910-5465
               </a>
             </div>
-            <div className="grid grid-cols-3 gap-4 pt-5 border-t border-white/15 max-w-[540px]">
-              <div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 max-w-[580px]">
+              <div className="rounded-xl bg-black/25 backdrop-blur-md border border-white/25 px-4 py-3 shadow-sm">
                 <p className="text-2xl font-bold">25+ Years</p>
-                <p className="text-xs text-white/75">Management Expertise</p>
+                <p className="text-xs text-white/90">Management Expertise</p>
               </div>
-              <div>
+              <div className="rounded-xl bg-black/25 backdrop-blur-md border border-white/25 px-4 py-3 shadow-sm">
                 <p className="text-2xl font-bold">19 Fields</p>
-                <p className="text-xs text-white/75">SSW &amp; TITP Sectors</p>
+                <p className="text-xs text-white/90">SSW &amp; TITP Sectors</p>
               </div>
-              <div>
+              <div className="rounded-xl bg-black/25 backdrop-blur-md border border-white/25 px-4 py-3 shadow-sm">
                 <p className="text-2xl font-bold">Dhaka &amp; Tokyo</p>
-                <p className="text-xs text-white/75">Bilingual Coordination</p>
+                <p className="text-xs text-white/90">Bilingual Coordination</p>
               </div>
             </div>
           </div>
