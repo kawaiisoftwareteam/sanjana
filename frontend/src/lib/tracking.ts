@@ -97,6 +97,8 @@ export function sendCapiEvent(eventName: string, eventId: string, safeParams: Re
         custom_data: safeParams,
       }),
       keepalive: true,
+    }).catch(() => {
+      /* non-blocking: the API may be offline or blocked */
     });
   } catch {
     /* non-blocking */

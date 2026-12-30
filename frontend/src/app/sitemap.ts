@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ethical-recruitment",
     "/sending-organization-bangladesh",
     "/japan",
+    "/japan/bridge-to-japan-2027",
     "/japan/ssw",
     "/japan/titp",
     "/japan/it-engineering",

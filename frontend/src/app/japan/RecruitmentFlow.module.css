@@ -1,0 +1,363 @@
+/* Journey map. Default state is the finished trip, so without JavaScript every step is
+   simply shown. FlowMotion runs the looping flight; the smaller motion is at the bottom. */
+
+/* Break Japanese lines between phrases, not inside words */
+.section:lang(ja) {
+  word-break: auto-phrase;
+}
+
+.journey {
+  --navy: #173b63;
+  --red: #c1262e;
+  --node: 3rem;
+  position: relative;
+  margin-top: 3rem;
+}
+
+/* Road: base, travelled part, centre line */
+.journey > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.journey > svg path {
+  fill: none;
+  stroke: #cbdfec;
+  stroke-width: 20;
+  stroke-linejoin: round;
+}
+
+.journey > svg path:nth-child(2) {
+  stroke: var(--navy);
+}
+
+.journey > svg path:nth-child(3) {
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 12 12;
+}
+
+.journey > [data-plane] {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 3.5rem;
+  height: 3.5rem;
+  offset-rotate: auto 90deg;
+  pointer-events: none;
+}
+
+.journey[data-armed] > [data-plane] {
+  display: block;
+}
+
+.journey > [data-plane] svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--red);
+  stroke: #fff;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: drop-shadow(0 6px 5px rgb(12 34 48 / 0.3));
+}
+
+/* Stops: one winding column on small screens */
+.phases,
+.steps {
+  position: relative;
+}
+
+.phase {
+  padding-bottom: 2.25rem;
+}
+
+.sign {
+  margin-left: 6.5rem;
+  padding-bottom: 1.25rem;
+  color: var(--navy);
+}
+
+.label {
+  color: #b01f27;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  min-height: 6.5rem;
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 4px 12px rgb(12 34 48 / 0.22);
+  color: #fff;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.step:nth-child(even) .node {
+  margin-left: 2.25rem;
+}
+
+.body {
+  color: #22384f;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.time {
+  margin-top: 0.25rem;
+  color: #b01f27;
+  font-weight: 600;
+}
+
+/* Room for the plane to park between step 14 and the sun */
+.arrival {
+  margin-top: 3.5rem;
+}
+
+.sun {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 9.5rem;
+  height: 9.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.sun h3 {
+  position: relative;
+  max-width: 8rem;
+}
+
+.sun::before,
+.sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--red);
+  opacity: 0.12;
+  transform: scale(1.22);
+}
+
+/* Outcomes as two boarding passes */
+.tickets {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.ticket {
+  --stub: 5rem;
+  display: grid;
+  grid-template-rows: var(--stub) auto;
+  border-radius: 1rem;
+  background: #fff;
+  color: #22384f;
+  /* Punched notches where the stub tears off */
+  mask:
+    radial-gradient(circle 0.625rem at 0 var(--stub), #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle 0.625rem at 100% var(--stub), #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+}
+
+.code {
+  display: grid;
+  place-items: center start;
+  padding-inline: 1.5rem;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--navy);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ticket:first-child .code {
+  background: var(--red);
+}
+
+.fare {
+  padding: 1.25rem 1.5rem 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 1280px) {
+  .phase {
+    padding-bottom: 3rem;
+  }
+
+  /* Four stops, then the sun in the fifth place */
+  .phase:last-child {
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    padding-bottom: 0;
+  }
+
+  .phase:last-child .sign {
+    grid-column: 1 / -1;
+  }
+
+  .phase:last-child .step {
+    flex-basis: 25%;
+  }
+
+  .sign {
+    margin-inline: 3.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.625rem;
+  }
+
+  .steps {
+    display: flex;
+  }
+
+  /* The road turns back, so Phase 2 runs right to left */
+  .phase:nth-child(2) .steps {
+    flex-direction: row-reverse;
+  }
+
+  .phase:nth-child(2) .sign {
+    text-align: right;
+  }
+
+  .step {
+    display: flex;
+    flex: 0 0 20%;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-height: 11.5rem;
+    text-align: center;
+  }
+
+  .step:nth-child(even) .node {
+    margin-left: 0;
+  }
+
+  .body {
+    max-width: min(13rem, 100% - 3rem); /* clear of the road at both edges */
+    text-wrap: balance;
+  }
+
+  .arrival {
+    margin-top: 0;
+    justify-self: center;
+  }
+
+  /* Centred on the road */
+  .sun {
+    margin-top: calc(var(--node) / 2 - 4.75rem);
+  }
+
+  .tickets {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 2rem;
+  }
+
+  .ticket {
+    --stub: 12rem;
+    grid-template-rows: none;
+    grid-template-columns: var(--stub) minmax(0, 1fr);
+    mask:
+      radial-gradient(circle 0.75rem at var(--stub) 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat,
+      radial-gradient(circle 0.75rem at var(--stub) 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat;
+  }
+
+  .code {
+    place-items: center;
+    padding-inline: 1rem;
+    border-radius: 1rem 0 0 1rem;
+    font-size: 2.5rem;
+  }
+
+  .fare {
+    align-self: center;
+    padding: 1.5rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Centre line keeps moving towards Japan */
+  .journey[data-armed] > svg path:nth-child(3) {
+    animation: flow 1.2s linear infinite;
+  }
+
+  .journey[data-armed] .sun::after {
+    animation: glow 3.6s ease-out infinite;
+  }
+
+  .journey[data-paused] > svg path:nth-child(3),
+  .journey[data-paused] .sun::after {
+    animation-play-state: paused;
+  }
+
+  .journey[data-armed] .ticket {
+    transition:
+      opacity 0.5s,
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i) * 0.15s);
+  }
+
+  .journey[data-armed] .ticket:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.4;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}

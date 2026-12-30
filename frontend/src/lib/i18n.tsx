@@ -33,6 +33,8 @@ const EN_TO_JP: Record<string, string> = {
   Menu: "メニュー",
   "Japan Overview": "日本プログラム概要",
   "Bangladesh–Japan workforce mobility gateway": "バングラデシュ・日本 人材移動ゲートウェイ",
+  "Bridge to Japan 2027": "日本への架け橋 2027",
+  "Our plan for 200 arrivals in Japan": "日本への200名渡航計画",
   "Specified Skilled Worker (SSW)": "特定技能（SSW）",
   "SSW (i) & SSW (ii) across 19 industrial fields": "19の産業分野における特定技能1号・2号",
   "Technical Intern Training (TITP)": "技能実習制度（TITP）",
