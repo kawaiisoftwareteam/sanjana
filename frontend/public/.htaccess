@@ -4,6 +4,9 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://sanjanahr.com%{REQUEST_URI} [R=301,L]
 
+# The Bridge to Japan 2027 page was replaced by the master plan
+RewriteRule ^japan/bridge-to-japan-2027(/.*)?$ /japan/master-plan-2027-2028/ [R=301,L]
+
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 

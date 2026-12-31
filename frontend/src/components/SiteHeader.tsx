@@ -15,9 +15,9 @@ export const japanProgramLinks: NavDropdownLink[] = [
     description: "Bangladesh–Japan workforce mobility gateway",
   },
   {
-    label: "Bridge to Japan 2027",
-    href: "/japan/bridge-to-japan-2027",
-    description: "Our plan for 200 arrivals in Japan",
+    label: "Master Plan 2027–2028",
+    href: "/japan/master-plan-2027-2028",
+    description: "Two-year training and deployment targets",
   },
   {
     label: "Specified Skilled Worker (SSW)",

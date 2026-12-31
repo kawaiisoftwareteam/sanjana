@@ -105,8 +105,8 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/japan/bridge-to-japan-2027" className="hover:text-white transition-colors">
-                  Bridge to Japan 2027
+                <Link href="/japan/master-plan-2027-2028" className="hover:text-white transition-colors">
+                  Master Plan 2027–2028
                 </Link>
               </li>
               <li>

@@ -1,0 +1,14 @@
+/* Bars grow once, together, when their chart scrolls into view (see GrowOnView). */
+.up,
+.right {
+  clip-path: inset(0);
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-grow="waiting"] .up {
+  clip-path: inset(100% 0 0 0);
+}
+
+[data-grow="waiting"] .right {
+  clip-path: inset(0 100% 0 0);
+}

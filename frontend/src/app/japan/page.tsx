@@ -167,28 +167,21 @@ export default function JapanPage() {
         </div>
       </section>
 
-      {/* Bridge to Japan 2027 */}
+      {/* Master Plan 2027–2028 */}
       <section className="w-full bg-white px-4 sm:px-6 lg:px-12 pb-16 sm:pb-24">
         <Link
-          href="/japan/bridge-to-japan-2027"
-          className="group relative isolate mx-auto flex min-h-[420px] max-w-[1520px] items-end overflow-hidden rounded-3xl bg-[#d9f0f5] p-7 text-[#0c2230] sm:p-12"
+          href="/japan/master-plan-2027-2028"
+          className="group mx-auto flex max-w-[1520px] flex-col gap-6 rounded-3xl bg-[#0c2230] p-7 text-white sm:p-12 lg:flex-row lg:items-center lg:justify-between"
         >
-          <img
-            src="/images/kakehashi/tsunoshima-bridge.webp"
-            alt="Tsunoshima Bridge crossing a turquoise sea in Japan"
-            loading="lazy"
-            className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
-          />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-white/90 via-white/60 to-transparent lg:bg-linear-to-r lg:from-white/85 lg:via-white/45 lg:to-transparent lg:to-65%" />
-          <div className="max-w-[680px]">
-            <h2 className="text-[38px] font-bold leading-none sm:text-[60px]">Bridge to Japan 2027</h2>
-            <p className="mt-4 text-lg font-medium leading-relaxed sm:text-xl">
-              From Bangladesh to a new life in Japan, for 200 people in one year. See the pathways, the monthly targets and the market behind the plan.
+          <div className="max-w-[760px]">
+            <h2 className="text-[30px] font-bold leading-tight sm:text-[42px]">Master Plan 2027–2028</h2>
+            <p className="mt-3 text-lg leading-relaxed text-white/80">
+              Our two-year plan to train and deploy 300–390 professionals, with targets by year, visa and sector.
             </p>
-            <span className="mt-6 inline-block rounded-xl bg-[#c1262e] px-6 py-3.5 font-bold text-white transition-colors group-hover:bg-[#a61e25]">
-              Explore the plan
-            </span>
           </div>
+          <span className="w-fit shrink-0 rounded-xl bg-white px-6 py-3.5 font-bold text-[#0c2230] transition-colors group-hover:bg-white/85">
+            See the master plan
+          </span>
         </Link>
       </section>
 
