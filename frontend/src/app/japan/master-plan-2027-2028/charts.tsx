@@ -13,8 +13,6 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 /** Start time of a mark's entrance, read by motion.module.css. */
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-const fmt = (n: number) => n.toLocaleString("en-US");
-
 function Tip({ value, label, className = "" }: { value: string; label: string; className?: string }) {
   return (
     <span
@@ -39,33 +37,94 @@ function Legend({ items, dark = false }: { items: [string, string][]; dark?: boo
   );
 }
 
-function DataTable({ head, rows, label = "View as table" }: { head: string[]; rows: (string | number)[][]; label?: string }) {
+function Disclosure({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <details className="mt-6 text-sm text-[#444]">
-      <summary className="w-fit cursor-pointer py-1 font-semibold text-[#0c2230] underline decoration-black/25 underline-offset-4 hover:decoration-[#c1262e]">
-        {label}
+    <details className={`group/details mt-7 ${motion.details}`}>
+      <summary className={`flex w-fit cursor-pointer list-none items-center gap-2.5 rounded-full border border-[#14506f]/25 px-5 py-2.5 text-[15px] font-semibold text-[#14506f] transition-colors hover:border-[#14506f] hover:bg-[#14506f] hover:text-white group-open/details:border-[#14506f] group-open/details:bg-[#14506f] group-open/details:text-white [&::-webkit-details-marker]:hidden ${focus}`}>
+        <span>{label}</span>
+        <svg aria-hidden="true" viewBox="0 0 12 8" className="w-3 transition-transform duration-300 group-open/details:rotate-180 motion-reduce:transition-none"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </summary>
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full tabular-nums">
-          <thead>
-            <tr className="border-b border-black/15 text-left">
-              {head.map((h, i) => (
-                <th key={h} scope="col" className={`py-2 pr-4 font-semibold ${i ? "text-right" : ""}`}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r[0]} className="border-b border-black/5">
-                {r.map((c, i) => (
-                  <td key={i} className={`py-2 pr-4 ${i ? "whitespace-nowrap text-right" : ""}`}>{typeof c === "number" ? fmt(c) : c}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <div className={`mt-4 overflow-x-auto rounded-2xl border border-black/10 ${motion.reveal}`}>{children}</div>
     </details>
+  );
+}
+
+const headRow = "bg-[#f6f3ee] text-[12px] leading-tight text-[#555] sm:text-[14px]";
+const cell = "px-2 py-3 first:pl-3 last:pr-3 sm:px-4 sm:first:pl-5 sm:last:pr-5";
+
+function DataTable({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <Disclosure label="View as table">
+      <table className="w-full text-[13px] tabular-nums text-[#444] sm:text-[15.5px]">
+        <thead>
+          <tr className={headRow}>
+            {head.map((h, i) => <th key={h} scope="col" className={`${cell} font-semibold ${i ? "text-right" : "text-left"}`}>{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([name, ...values]) => (
+            <tr key={name} className="border-t border-black/8 transition-colors hover:bg-[#f6f3ee]/60">
+              <th scope="row" className={`${cell} text-left font-medium text-[#171b1c]`}>{name}</th>
+              {values.map((v, i) => <td key={i} className={`${cell} text-right ${v.includes(" ") ? "sm:whitespace-nowrap" : "whitespace-nowrap"}`}>{v}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Disclosure>
+  );
+}
+
+/** Year 1 people by visa category. SSW heads its four sectors; the total closes the table. */
+function AllocationTable() {
+  const number = `${cell} text-right`;
+  return (
+    <Disclosure label="View people per category">
+      <table className="w-full text-[13px] tabular-nums text-[#444] sm:text-[15.5px]">
+        <thead>
+          <tr className={headRow}>
+            {["Category", "Share of SSW", "Share of total", "Minimum (100)", "Full (150)"].map((h, i) => (
+              <th key={h} scope="col" className={`${cell} font-semibold ${i ? "text-right" : "text-left"}`}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        {visaMix.map((v) => {
+          const sectors = allocation.filter((a) => a.key === v.key);
+          const color = visaColors[v.key];
+          return (
+            <tbody key={v.key} className="border-t border-black/10">
+              <tr className="font-bold text-[#171b1c]" style={{ background: `color-mix(in srgb, ${color} 9%, white)` }}>
+                <th scope="row" className={`${cell} text-left leading-snug`} style={{ boxShadow: `inset 5px 0 ${color}` }}>
+                  <span className="block pl-1.5">{v.name}</span>
+                  {sectors.length === 1 && <span className="block pl-1.5 text-[12.5px] font-normal text-[#555] sm:text-sm">{sectors[0].name}</span>}
+                </th>
+                <td className={number}>{v.key === "SSW" ? "100%" : <span className="font-normal text-[#666]">–</span>}</td>
+                <td className={number}>{`${v.share}%`}</td>
+                <td className={number}>{v.min}</td>
+                <td className={number}>{v.full}</td>
+              </tr>
+              {sectors.length > 1 && sectors.map((a) => (
+                <tr key={a.name} className="border-t border-black/6 transition-colors hover:bg-[#f6f3ee]/60">
+                  <th scope="row" className={`${cell} text-left font-normal`} style={{ boxShadow: `inset 5px 0 ${color}` }}><span className="block pl-1.5 sm:pl-5">{a.name}</span></th>
+                  <td className={number}>{a.ofSsw}</td>
+                  <td className={number}>{`${a.share}%`}</td>
+                  <td className={number}>{a.min}</td>
+                  <td className={number}>{a.full}</td>
+                </tr>
+              ))}
+            </tbody>
+          );
+        })}
+        <tfoot>
+          <tr className="bg-[#0c2230] font-bold text-white">
+            <th scope="row" className={`${cell} text-left`}>Year 1 total</th>
+            <td className={number}><span className="font-normal text-white/70">–</span></td>
+            <td className={number}>100%</td>
+            <td className={number}>100</td>
+            <td className={`${number} text-[#f2c879]`}>150</td>
+          </tr>
+        </tfoot>
+      </table>
+    </Disclosure>
   );
 }
 
@@ -270,15 +329,7 @@ export function AllocationChart() {
           ))}
         </div>
       </div>
-      <DataTable
-        label="View people per category"
-        head={["Category", "Share of SSW", "Share of total", "Minimum (100)", "Full (150)"]}
-        rows={[
-          ...allocation.map((a) => [a.key === "SSW" ? `SSW: ${a.name}` : a.key === "ESDP" ? "ESDP: 7 priority sectors" : "Student visa", a.ofSsw, `${a.share}%`, a.min, a.full]),
-          ["SSW subtotal", "100%", "50%", 50, 75],
-          ["Year 1 total", "–", "100%", 100, 150],
-        ]}
-      />
+      <AllocationTable />
     </>
   );
 }

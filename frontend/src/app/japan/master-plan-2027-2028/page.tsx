@@ -74,7 +74,7 @@ export default function MasterPlanPage() {
       {/* Headline numbers, vision and mission */}
       <section className={`bg-white pb-16 sm:pb-28 ${pad}`}>
         <div className={shell}>
-          <dl className="relative -mt-20 grid grid-cols-2 gap-x-6 gap-y-8 rounded-3xl bg-white p-7 shadow-[0_18px_50px_-18px_rgba(12,34,48,0.35)] sm:p-10 lg:grid-cols-4">
+          <dl className="relative -mt-20 grid grid-cols-2 gap-x-6 gap-y-8 rounded-3xl border-[3px] border-transparent [background:linear-gradient(white,white)_padding-box,linear-gradient(100deg,#c1262e,#f2c879_50%,#14506f)_border-box] p-7 shadow-[0_18px_50px_-18px_rgba(12,34,48,0.35)] sm:p-10 lg:grid-cols-4">
             {headline.map(([n, l]) => (
               <div key={l} className="flex flex-col-reverse justify-end">
                 <dt className="mt-2 text-[16px] leading-snug text-[#555]">{l}</dt>
