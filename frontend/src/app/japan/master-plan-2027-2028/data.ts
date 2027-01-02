@@ -41,6 +41,15 @@ export const allocation = [
   { key: "Student", name: "Language and vocational schools", ofSsw: "–", share: 20, min: 20, full: 30 },
 ] as const;
 
+/** Candidates available today ("Current Ready Candidate Pool" in the plan). The ESDP group has no male/female split. */
+export const readyPool = [
+  { name: "Agriculture", role: "Crop and farm worker", male: 90, female: 10 },
+  { name: "Nursing care", role: "Caregiver", male: 30, female: 20 },
+  { name: "Construction", role: "Site and technical worker", male: 30, female: 0 },
+] as const;
+
+export const readyEsdp = 70;
+
 /** The three ESDP sectors that are also SSW focus sectors, shown with a photo. */
 export const esdpFeatured = [
   { name: "Agriculture and crop production", text: "Crop farming, greenhouse operations, livestock support", image: "/hero/optimized/strawberry-768.webp", alt: "Worker picking strawberries in a greenhouse" },

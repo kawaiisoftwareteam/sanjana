@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { pageSeo } from "@/lib/seo";
 import SubPageShell from "@/components/SubPageShell";
-import { AllocationChart, GrowthChanges, OutputChart, Panel, VisaDonut, YearTimeline } from "./charts";
+import { AllocationChart, GrowthChanges, OutputChart, Panel, PeopleGrid, ReadyPoolChart, VisaDonut, YearTimeline } from "./charts";
 import GrowOnView from "./GrowOnView";
-import { esdpFeatured, esdpMore, onDemand } from "./data";
+import { esdpFeatured, esdpMore, onDemand, readyEsdp } from "./data";
 
 export const metadata: Metadata = {
   ...pageSeo("/japan/master-plan-2027-2028/"),
@@ -94,6 +94,36 @@ export default function MasterPlanPage() {
               </p>
             </div>
             <img src="/images/bangladesh-japan-partnership.webp" alt="Handshake in front of the flags of Bangladesh and Japan" loading="lazy" className="h-[320px] w-full rounded-3xl object-cover object-[50%_35%] sm:h-[560px]" />
+          </div>
+        </div>
+      </section>
+
+      {/* Candidates available today */}
+      <section className={`bg-[#e6f0f6] py-16 sm:py-28 ${pad}`}>
+        <div className={shell}>
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <Intro title="Candidates ready today">
+              Employers do not have to wait for the 2027 courses. These candidates are already in our pool.
+            </Intro>
+            <GrowOnView className="shrink-0">
+              <p data-count={250} data-no-translate="true" className="text-[56px] font-bold leading-none tabular-nums text-[#171b1c] sm:text-[76px]">250</p>
+              <p className="mt-2 text-[17px] text-[#555]">candidates available now</p>
+            </GrowOnView>
+          </div>
+          <div className="mt-12 grid gap-6 lg:grid-cols-[1.9fr_1fr]">
+            <Panel title="SSW: ready for employer screening" note="All 180 candidates are available for immediate interviews.">
+              <GrowOnView><ReadyPoolChart /></GrowOnView>
+            </Panel>
+            <GrowOnView className="flex flex-col rounded-3xl bg-[#14506f] p-7 text-white sm:p-9">
+              <h3 className="text-[21px] font-bold leading-snug sm:text-2xl">ESDP: multi-sector candidates</h3>
+              <p data-count={readyEsdp} data-no-translate="true" className="mt-6 text-[76px] font-bold leading-none tabular-nums text-[#f2c879] sm:text-[96px]">{readyEsdp}</p>
+              <p className="mt-4 text-[17px] leading-relaxed text-white/90">All have completed JLPT N5 / JFT-Basic A1.</p>
+              <div className="my-auto pt-7"><PeopleGrid count={readyEsdp} /></div>
+              <div className="pt-8">
+                <p className="border-t border-white/20 pt-6 text-[16px] leading-relaxed text-white/80">Interviews can be held online or in person in Dhaka.</p>
+                <Link href="/japan-employers" className="mt-5 inline-block rounded-xl bg-white px-6 py-3.5 font-bold text-[#0c2230] transition-colors hover:bg-[#f2c879]">Request interviews</Link>
+              </div>
+            </GrowOnView>
           </div>
         </div>
       </section>
@@ -227,7 +257,7 @@ export default function MasterPlanPage() {
             </div>
           </div>
           <p className="mt-10 max-w-[860px] text-[15px] leading-relaxed text-[#5c5c5c]">
-            All figures are planning targets, not guarantees of a job, admission or visa. Recruiting License RL-711. OTIT Sending Organization BGD000036.
+            Figures for 2027 and 2028 are planning targets, not guarantees of a job, admission or visa. Recruiting License RL-711. OTIT Sending Organization BGD000036.
           </p>
         </div>
       </section>

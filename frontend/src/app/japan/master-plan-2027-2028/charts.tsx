@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { allocation, growth, output, quarters, visaColors, visaMix, type Range } from "./data";
+import { allocation, growth, output, quarters, readyPool, visaColors, visaMix, type Range } from "./data";
 import motion from "./motion.module.css";
 
 // Charts are plain HTML with CSS-only tooltips, so every value is in the static page
@@ -331,6 +331,69 @@ export function AllocationChart() {
       </div>
       <AllocationTable />
     </>
+  );
+}
+
+const MALE = "#14506f";
+const FEMALE = "#e07a5f";
+
+/** SSW candidates available today, one bar per sector, split by gender. Every value is printed. */
+export function ReadyPoolChart() {
+  const max = Math.max(...readyPool.map((p) => p.male + p.female));
+  const male = readyPool.reduce((sum, p) => sum + p.male, 0);
+  const female = readyPool.reduce((sum, p) => sum + p.female, 0);
+  const split = (m: number, f: number) => (
+    <p className="flex gap-5 text-[15px] text-[#555]">
+      <span><span>Male</span> <strong className="text-[#171b1c]">{m}</strong></span>
+      <span><span>Female</span> <strong className="text-[#171b1c]">{f}</strong></span>
+    </p>
+  );
+  return (
+    <>
+      <Legend items={[[MALE, "Male"], [FEMALE, "Female"]]} />
+      <ul className="mt-4 divide-y divide-black/10">
+        {readyPool.map((p, i) => {
+          const total = p.male + p.female;
+          return (
+            <li key={p.name} className={`py-5 ${motion.rise}`} style={delay(i * 300)}>
+              <div className="flex items-end justify-between gap-4">
+                <p className="leading-snug">
+                  <span className="block text-[19px] font-bold text-[#171b1c]">{p.name}</span>
+                  <span className="text-[15px] text-[#555]">{p.role}</span>
+                </p>
+                <strong data-count={total} data-no-translate="true" className="text-[34px] leading-none tabular-nums text-[#171b1c] sm:text-[40px]" style={delay(i * 300 + 150)}>{total}</strong>
+              </div>
+              <div aria-hidden="true" className="my-3 flex h-5 gap-0.5 overflow-hidden rounded-r-md" style={{ width: `${(total / max) * 100}%` }}>
+                <span className={motion.right} style={{ ...delay(i * 300 + 150), background: MALE, flexGrow: p.male }} />
+                {p.female > 0 && <span className={motion.right} style={{ ...delay(i * 300 + 750), background: FEMALE, flexGrow: p.female }} />}
+              </div>
+              {split(p.male, p.female)}
+            </li>
+          );
+        })}
+      </ul>
+      <div className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl bg-[#e6f0f6] px-5 py-4 ${motion.rise}`} style={delay(1000)}>
+        <p className="text-[17px] font-bold text-[#0c2230]">SSW candidates in total</p>
+        <div className="flex items-center gap-6">
+          {split(male, female)}
+          <strong data-count={male + female} data-no-translate="true" className="min-w-[1.8em] text-right text-[28px] leading-none tabular-nums text-[#0c2230]" style={delay(1000)}>{male + female}</strong>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** One figure per candidate, ten to a row, arriving in order. The number itself is printed beside it. */
+export function PeopleGrid({ count }: { count: number }) {
+  return (
+    <div aria-hidden="true" className="grid grid-cols-10 gap-x-1 gap-y-2.5">
+      {Array.from({ length: count }, (_, i) => (
+        <svg key={i} viewBox="0 0 16 20" className={`mx-auto w-full max-w-[20px] ${motion.pop}`} style={delay(200 + i * 18)} fill={GOLD}>
+          <circle cx="8" cy="5" r="4" />
+          <path d="M1 20v-3.5A6 6 0 0 1 7 10.5h2a6 6 0 0 1 6 6V20z" />
+        </svg>
+      ))}
+    </div>
   );
 }
 
