@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { pageSeo } from "@/lib/seo";
 import SubPageShell from "@/components/SubPageShell";
-import { AllocationChart, OutputChart, Panel, VisaDonut, YearTimeline } from "./charts";
+import { AllocationChart, GrowthChanges, OutputChart, Panel, VisaDonut, YearTimeline } from "./charts";
 import GrowOnView from "./GrowOnView";
 import { esdpFeatured, esdpMore, onDemand } from "./data";
 
@@ -46,12 +46,6 @@ const cycleFacts = [
   ["80–100", "students per cycle in 2027"],
 ];
 
-const changes = [
-  ["Daily active batches", "4", "6"],
-  ["Students per 6-month cycle", "80–100", "120–150"],
-  ["Target pass rate", "75%", "78–80%"],
-];
-
 export default function MasterPlanPage() {
   return (
     <SubPageShell active="/japan/master-plan-2027-2028">
@@ -68,7 +62,7 @@ export default function MasterPlanPage() {
           <h1 className="break-keep text-balance text-[40px] font-bold leading-[1.02] sm:text-[60px]">Master Plan 2027–2028</h1>
           <p className="mt-6 whitespace-nowrap text-[clamp(50px,17.5vw,150px)] font-bold leading-[0.9] text-[#f2c879] sm:text-[150px] lg:text-[170px]">300–390</p>
           <p className="mt-6 max-w-[600px] text-[20px] font-medium leading-snug sm:text-[26px]">
-            skilled, Japanese-proficient Bangladeshi professionals deployed to Japan over two years.
+            Send 300–390 skilled Bangladeshi workers who can speak Japanese to Japan within two years through a clear and reliable recruitment process.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/japan-employers" className="rounded-xl bg-[#c1262e] px-6 py-3.5 font-bold text-white transition-colors hover:bg-[#a61e25]">Partner as a Japanese employer</Link>
@@ -92,14 +86,14 @@ export default function MasterPlanPage() {
             <div>
               <h2 className="text-xl font-bold text-[#c1262e]">Our vision</h2>
               <p className="mt-3 text-pretty text-[25px] font-semibold leading-[1.3] text-[#171b1c] sm:text-[36px]">
-                Deploy 300–390 skilled, Japanese-proficient Bangladeshi professionals to Japan over two years through a transparent, high-compliance workforce pipeline.
+               Send 300–390 skilled Bangladeshi workers who can speak Japanese to Japan within two years through a clear and reliable recruitment process.
               </p>
               <h2 className="mt-10 border-t border-black/10 pt-8 text-xl font-bold text-[#c1262e]">Our mission</h2>
               <p className="mt-3 text-lg leading-relaxed text-[#444] sm:text-xl sm:leading-relaxed">
                 Deliver structured language training (JLPT N5/N4 and JFT-Basic), trade-specific preparation, and Japanese workplace discipline (5S, Hou-Ren-So) aligned with employer demand.
               </p>
             </div>
-            <img src="/images/bangladesh-japan.jpg" alt="Red torii gate standing in a calm lake in Japan" loading="lazy" className="h-[320px] w-full rounded-3xl object-cover sm:h-[560px]" />
+            <img src="/images/bangladesh-japan-partnership.webp" alt="Handshake in front of the flags of Bangladesh and Japan" loading="lazy" className="h-[320px] w-full rounded-3xl object-cover object-[50%_35%] sm:h-[560px]" />
           </div>
         </div>
       </section>
@@ -126,7 +120,7 @@ export default function MasterPlanPage() {
             ))}
           </ol>
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <img src="/images/training-classroom.jpg" alt="Students listening to a teacher in a classroom" loading="lazy" className="h-[260px] w-full rounded-3xl object-cover sm:h-[340px]" />
+            <img src="/images/japanese-language-students.webp" alt="Group of Bangladeshi trainees in yellow polo shirts beside katakana and hiragana wall charts" loading="lazy" className="h-[210px] w-full rounded-3xl object-cover object-[28%_30%] sm:h-[340px]" />
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-[#f6f3ee]">
               {cycleFacts.map(([n, l]) => (
                 <div key={l} className="flex flex-col-reverse justify-center bg-white p-6 sm:px-9">
@@ -149,21 +143,7 @@ export default function MasterPlanPage() {
             <Panel title="Enrolled, passed and deployed, by year" note="Number of people. Each target is a range.">
               <GrowOnView><OutputChart /></GrowOnView>
             </Panel>
-            <div className="flex flex-col rounded-3xl bg-[#14506f] p-7 text-white sm:p-9">
-              <h3 className="text-[21px] font-bold leading-snug sm:text-2xl">From 2027 to 2028</h3>
-              <dl className="mt-4 flex flex-1 flex-col divide-y divide-white/20">
-                {changes.map(([l, a, b]) => (
-                  <div key={l} className="flex flex-1 flex-col justify-center py-6">
-                    <dt className="text-[16px] text-white/80">{l}</dt>
-                    <dd className="mt-2 flex flex-wrap items-baseline gap-x-3">
-                      <span className="text-[24px] font-semibold text-white/75">{a}</span>
-                      <span aria-hidden="true" className="text-xl text-white/60">→</span>
-                      <span className="text-[38px] font-bold leading-none text-[#f2c879]">{b}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <GrowOnView className="flex flex-col rounded-3xl bg-[#14506f] p-7 text-white sm:p-9"><GrowthChanges /></GrowOnView>
           </div>
         </div>
       </section>
@@ -171,8 +151,8 @@ export default function MasterPlanPage() {
       {/* Year 1 pipeline */}
       <section className={`bg-[#0c2230] py-16 text-white sm:py-28 ${pad}`}>
         <div className={shell}>
-          <Intro dark title="Year 1, quarter by quarter">
-            Two full cycles of 100 students each: 200 enrolled, 150 passed and 100–150 deployed by the end of the year.
+          <Intro dark title="Our 2027 plan, step by step">
+            We run two six-month courses in 2027, with 100 students in each. Of those 200 students, we expect 150 to pass their tests and 100–150 to leave for Japan by the end of the year.
           </Intro>
           <div className="mt-12"><YearTimeline /></div>
         </div>
@@ -185,7 +165,7 @@ export default function MasterPlanPage() {
             Half of the 100–150 deployments are planned through SSW, with agriculture in highest demand.
           </Intro>
           <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.45fr]">
-            <Panel title="Deployment by visa category"><VisaDonut /></Panel>
+            <Panel title="Deployment by visa category"><GrowOnView><VisaDonut /></GrowOnView></Panel>
             <Panel title="Deployment by sector" note="Share of all Year 1 deployments."><GrowOnView><AllocationChart /></GrowOnView></Panel>
           </div>
         </div>

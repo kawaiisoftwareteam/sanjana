@@ -1,8 +1,19 @@
-/* Bars grow once, together, when their chart scrolls into view (see GrowOnView). */
+/* Marks animate once, when their chart scrolls into view (see GrowOnView). --d staggers them. */
 .up,
 .right {
   clip-path: inset(0);
-  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+
+.rise,
+.pop {
+  transition:
+    opacity 0.45s ease-out var(--d, 0ms),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+
+[data-grow="waiting"] :is(.up, .right, .rise, .pop) {
+  transition: none;
 }
 
 [data-grow="waiting"] .up {
@@ -11,4 +22,64 @@
 
 [data-grow="waiting"] .right {
   clip-path: inset(0 100% 0 0);
+}
+
+[data-grow="waiting"] .rise {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+[data-grow="waiting"] .pop {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+/* The ring is revealed by one clockwise sweep, then each slice answers to its row and back. */
+.sweep {
+  stroke-dasharray: 100 100;
+  transition: stroke-dasharray 1.5s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+[data-grow="waiting"] .sweep {
+  stroke-dasharray: 0 100;
+  transition: none;
+}
+
+.donut circle[data-visa] {
+  transition:
+    opacity 0.2s,
+    stroke-width 0.25s ease-out;
+}
+
+.donut:has([data-visa="SSW"]:hover) circle[data-visa]:not([data-visa="SSW"]),
+.donut:has([data-visa="ESDP"]:hover) circle[data-visa]:not([data-visa="ESDP"]),
+.donut:has([data-visa="Student"]:hover) circle[data-visa]:not([data-visa="Student"]) {
+  opacity: 0.3;
+}
+
+.donut:has([data-visa="SSW"]:hover) circle[data-visa="SSW"],
+.donut:has([data-visa="ESDP"]:hover) circle[data-visa="ESDP"],
+.donut:has([data-visa="Student"]:hover) circle[data-visa="Student"] {
+  stroke-width: 16px;
+}
+
+/* Pointing at one column fades the others. */
+.column {
+  transition: opacity 0.2s;
+}
+
+.plot:has(.column:hover) .column:not(:hover) {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .up,
+  .right,
+  .rise,
+  .pop,
+  .sweep,
+  .donut circle[data-visa],
+  .column {
+    transition: none;
+  }
 }

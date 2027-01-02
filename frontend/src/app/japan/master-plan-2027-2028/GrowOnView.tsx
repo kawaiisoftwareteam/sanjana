@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** Holds the bars inside at zero until the chart is on screen. Without JavaScript they simply show at full size. */
-export default function GrowOnView({ children }: { children: ReactNode }) {
+/** Holds the marks inside at zero until the chart is on screen. Without JavaScript they simply show at full size. */
+export default function GrowOnView({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function GrowOnView({ children }: { children: ReactNode }) {
         el.dataset.grow = "done";
         observer.disconnect();
       },
-      { threshold: 0.15 },
+      { rootMargin: "0px 0px -25% 0px", threshold: 0.15 },
     );
     observer.observe(el);
     return () => {
@@ -28,5 +28,5 @@ export default function GrowOnView({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <div ref={ref}>{children}</div>;
+  return <div ref={ref} className={className}>{children}</div>;
 }

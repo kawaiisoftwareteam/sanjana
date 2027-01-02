@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { allocation, growth, output, quarters, visaColors, visaMix, type Range } from "./data";
 import motion from "./motion.module.css";
 
@@ -9,6 +9,9 @@ const Y1 = "#6fa8cc";
 const Y2 = "#14506f";
 const range = ([a, b]: Range) => `${a}–${b}`;
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c1262e]";
+
+/** Start time of a mark's entrance, read by motion.module.css. */
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -86,7 +89,7 @@ export function OutputChart() {
         <Legend items={[[Y1, "2027"], [Y2, "2028"]]} />
         <p className="text-sm text-[#555]">Solid bar: lower target. Pale top: upper target.</p>
       </div>
-      <div className="mt-10 flex">
+      <div className="mt-14 flex">
         <div aria-hidden="true" className="relative h-[280px] sm:h-[340px] w-9 shrink-0 text-xs tabular-nums text-[#666]">
           {ticks.map((t) => (
             <span key={t} className="absolute right-2.5 translate-y-1/2" style={{ bottom: `${(t / MAX) * 100}%` }}>{t}</span>
@@ -96,21 +99,22 @@ export function OutputChart() {
           {ticks.map((t) => (
             <span key={t} aria-hidden="true" className={`absolute inset-x-0 h-px ${t ? "bg-black/8" : "bg-black/30"}`} style={{ bottom: `${(t / MAX) * 100}%` }} />
           ))}
-          <div className="absolute inset-0 grid grid-cols-3">
-            {output.map((o) => (
-              <div key={o.stage} className="flex justify-center gap-3 sm:gap-6">
-                {([["2027", o.y1, Y1], ["2028", o.y2, Y2]] as const).map(([year, r, color]) => (
-                  <div key={year} tabIndex={0} role="img" aria-label={`${o.stage}, ${year}: ${range(r)} people`} className={`group relative h-full w-8 rounded sm:w-12 ${focus}`}>
-                    <span aria-hidden="true" className={`absolute bottom-0 left-1/2 w-6 -translate-x-1/2 overflow-hidden rounded-t transition-[filter] group-hover:brightness-110 ${motion.up}`} style={{ height: `${(r[1] / MAX) * 100}%` }}>
-                      <span className="absolute inset-0" style={{ background: `color-mix(in srgb, ${color} 35%, white)` }} />
-                      <span className="absolute inset-x-0 bottom-0" style={{ background: color, height: `${(r[0] / r[1]) * 100}%` }} />
-                    </span>
-                    <span aria-hidden="true" data-no-translate="true" className="absolute left-1/2 mb-1.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold text-[#171b1c] sm:text-[15px]" style={{ bottom: `${(r[1] / MAX) * 100}%` }}>
-                      {range(r)}
-                    </span>
-                    <Tip className="bottom-3 left-1/2 -translate-x-1/2" value={range(r)} label={`${o.stage} · ${year}`} />
-                  </div>
-                ))}
+          <div className={`absolute inset-0 grid grid-cols-3 ${motion.plot}`}>
+            {output.map((o, stage) => (
+              <div key={o.stage} className="flex justify-center gap-4 sm:gap-5">
+                {([["2027", o.y1, Y1], ["2028", o.y2, Y2]] as const).map(([year, r, color], i) => {
+                  const start = stage * 180 + i * 260;
+                  return (
+                    <div key={year} tabIndex={0} role="img" aria-label={`${o.stage}, ${year}: ${range(r)} people`} className={`group relative h-full w-6 rounded sm:w-11 ${motion.column} ${focus}`}>
+                      <span aria-hidden="true" className={`absolute inset-x-0 rounded-t-md ${motion.up}`} style={{ ...delay(start + 450), bottom: `calc(${(r[0] / MAX) * 100}% + 2px)`, height: `calc(${((r[1] - r[0]) / MAX) * 100}% - 2px)`, background: `color-mix(in srgb, ${color} 35%, white)` }} />
+                      <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 ${motion.up}`} style={{ ...delay(start), height: `${(r[0] / MAX) * 100}%`, background: color }} />
+                      <span aria-hidden="true" data-no-translate="true" className="absolute left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold text-[#171b1c] sm:text-[16px]" style={{ bottom: `${(r[1] / MAX) * 100}%` }}>
+                        <span className={`block ${motion.rise}`} style={delay(start + 700)}>{range(r)}</span>
+                      </span>
+                      <Tip className="bottom-3 left-1/2 -translate-x-1/2" value={range(r)} label={`${o.stage} · ${year}`} />
+                    </div>
+                  );
+                })}
               </div>
             ))}
           </div>
@@ -124,36 +128,101 @@ export function OutputChart() {
   );
 }
 
+const GOLD = "#f2c879";
+const PALE = "#9fc3d8";
+
+function Change({ label, from, to, at, children }: { label: string; from: string; to: string; at: number; children: ReactNode }) {
+  return (
+    <div className="flex flex-1 flex-col justify-center py-6">
+      <dt className="text-[16px] text-white/80">{label}</dt>
+      <dd>
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
+          <span className="text-[24px] font-semibold text-white/75">{from}</span>
+          <span aria-hidden="true" className="text-xl text-white/60">→</span>
+          <span className={`inline-block text-[34px] font-bold leading-none text-[#f2c879] sm:text-[46px] ${motion.rise}`} style={delay(at + 350)}>{to}</span>
+        </p>
+        <div aria-hidden="true" className="mt-4">{children}</div>
+      </dd>
+    </div>
+  );
+}
+
+/** What changes between the two years, each with a small drawing of the same figures. */
+export function GrowthChanges() {
+  const cycle: [Range, string][] = [[[80, 100], PALE], [[120, 150], GOLD]];
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <h3 className="text-[21px] font-bold leading-snug sm:text-2xl">From 2027 to 2028</h3>
+        <Legend dark items={[[PALE, "2027"], [GOLD, "2028"]]} />
+      </div>
+      <dl className="mt-3 flex flex-1 flex-col divide-y divide-white/20">
+        <Change label="Daily active batches" from="4" to="6" at={0}>
+          <div className="grid grid-cols-6 gap-1.5">
+            {[0, 1, 2, 3, 4, 5].map((n) => (
+              <span key={n} className={`h-7 rounded-md ${motion.pop}`} style={{ ...delay(n * 110 + (n > 3 ? 250 : 0)), background: n > 3 ? GOLD : PALE }} />
+            ))}
+          </div>
+        </Change>
+        <Change label="Students per 6-month cycle" from="80–100" to="120–150" at={300}>
+          <div className="grid gap-1.5">
+            {cycle.map(([[low, high], color], i) => (
+              <div key={color} className={`flex h-3 gap-0.5 ${motion.right}`} style={{ ...delay(300 + i * 250), width: `${(high / 150) * 100}%` }}>
+                <span style={{ width: `${(low / high) * 100}%`, background: color }} />
+                <span className="flex-1 rounded-r opacity-45" style={{ background: color }} />
+              </div>
+            ))}
+          </div>
+        </Change>
+        <Change label="Target pass rate" from="75%" to="78–80%" at={600}>
+          <div className="relative h-3 overflow-hidden rounded bg-white/15">
+            <span className={`absolute inset-y-0 left-0 w-[75%] ${motion.right}`} style={{ ...delay(600), background: PALE }} />
+            <span className={`absolute inset-y-0 left-[75%] w-[3%] ${motion.right}`} style={{ ...delay(1150), background: GOLD }} />
+            <span className={`absolute inset-y-0 left-[78%] w-[2%] opacity-60 ${motion.right}`} style={{ ...delay(1300), background: GOLD }} />
+          </div>
+        </Change>
+      </dl>
+    </>
+  );
+}
+
 /** Year 1 as one whole, split by visa category. Every value is printed in the list below the ring. */
 export function VisaDonut() {
   const R = 40, C = 2 * Math.PI * R, GAP = 1.2;
   const arcs = visaMix.map((v, i) => ({ ...v, start: visaMix.slice(0, i).reduce((sum, m) => sum + m.share, 0) }));
+  const rowStart = [450, 850, 1100]; // each row arrives as the sweep finishes its slice
   return (
-    <div>
+    <div className={motion.donut}>
       <div className="relative mx-auto size-[250px] sm:size-[280px]">
         <svg aria-hidden="true" viewBox="0 0 100 100" className="size-full -rotate-90">
-          {arcs.map((a) => (
-            <circle
-              key={a.key}
-              cx="50"
-              cy="50"
-              r={R}
-              fill="none"
-              stroke={visaColors[a.key]}
-              strokeWidth="13"
-              strokeDasharray={`${(a.share / 100) * C - GAP} ${C}`}
-              strokeDashoffset={-((a.start / 100) * C + GAP / 2)}
-            />
-          ))}
+          <mask id="visa-sweep" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+            <circle className={motion.sweep} cx="50" cy="50" r={R} fill="none" stroke="#fff" strokeWidth="18" pathLength={100} />
+          </mask>
+          <g mask="url(#visa-sweep)">
+            {arcs.map((a) => (
+              <circle
+                key={a.key}
+                data-visa={a.key}
+                cx="50"
+                cy="50"
+                r={R}
+                fill="none"
+                stroke={visaColors[a.key]}
+                strokeWidth="13"
+                strokeDasharray={`${(a.share / 100) * C - GAP} ${C}`}
+                strokeDashoffset={-((a.start / 100) * C + GAP / 2)}
+              />
+            ))}
+          </g>
         </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <div className={`pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center ${motion.pop}`} style={delay(350)}>
           <p className="whitespace-nowrap text-[30px] font-bold leading-none text-[#171b1c] sm:text-[34px]">100–150</p>
           <p className="mt-1.5 text-[15px] text-[#555]">people in Year 1</p>
         </div>
       </div>
       <ul className="mt-8 divide-y divide-black/10 border-t border-black/10">
-        {visaMix.map((v) => (
-          <li key={v.key} className="grid grid-cols-[14px_1fr_auto_64px] items-center gap-3 py-3">
+        {visaMix.map((v, i) => (
+          <li key={v.key} data-visa={v.key} className={`grid grid-cols-[14px_1fr_auto_64px] items-center gap-3 py-3 ${motion.rise}`} style={delay(rowStart[i])}>
             <span aria-hidden="true" className="size-3.5 rounded-sm" style={{ background: visaColors[v.key] }} />
             <span className="text-[15.5px] leading-snug text-[#171b1c]">{v.name}</span>
             <strong className="text-xl text-[#171b1c]">{`${v.share}%`}</strong>
